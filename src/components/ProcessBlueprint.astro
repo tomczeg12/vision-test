@@ -1,0 +1,296 @@
+---
+/**
+ * SIGNATURE EXPERIENCE — "Fra streg til bygning".
+ * A sticky engineering drawing builds itself phase by phase as the visitor
+ * scrolls through the six phases Vision+ leads a client through, and finally
+ * resolves into a photograph of a delivered building.
+ *
+ * Progressive enhancement:
+ *  - No JS / reduced motion: full drawing + photo shown statically, steps readable.
+ *  - JS + motion: GSAP ScrollTrigger (lazy-loaded) scrubs the drawing; no pinning,
+ *    native scroll only (CSS sticky), so scroll is never hijacked.
+ */
+import { Picture } from 'astro:assets';
+import photo from '@/assets/projects/mcdonalds-brabrand.jpg';
+
+const phases = [
+  {
+    title: 'Behov & idé',
+    body: 'Vi starter med at forstå jeres behov – og først derefter tegner vi. Behovsanalyse, økonomi, lovgivning og tidsplan lægges fast, så alle beslutninger hviler på det samme fundament.',
+    who: 'Bygherrerådgivning',
+    link: { href: '/ydelser/#byggeraadgivning', label: 'Byggerådgivning' },
+  },
+  {
+    title: 'Myndighed',
+    body: 'Lokalplaner, byggelinjer, byggetilladelser, spildevand og dispensationer. Vi tager dialogen med kommunen og grundejerne, så projektet kommer godt fra start.',
+    who: 'Claus · Anja · Janni',
+  },
+  {
+    title: 'Projektering',
+    body: 'Skitseprojekt, 2D- og 3D-tegninger og statiske beregninger. Konstruktion, indeklima og energi tænkes ind fra første streg – ikke tilføjes bagefter.',
+    who: 'Lumina · Patrick',
+    link: { href: '/ydelser/#indeklima', label: 'Indeklima & energi' },
+  },
+  {
+    title: 'Udbud',
+    body: 'Udbudsmateriale, indhentning af tilbud og forhandling med entreprenører – og kontrakter, der holder, når byggeriet går i gang.',
+    who: 'Jesper · Patrick · Janni',
+  },
+  {
+    title: 'Byggeledelse',
+    body: 'Byggemøder, koordinering af alle parter, tilsyn og løbende styring af tidsplan, budget og kvalitet. Når I ringer, tager vi telefonen.',
+    who: 'Thor · Rolf',
+    link: { href: '/ydelser/#projektledelse', label: 'Projektledelse' },
+  },
+  {
+    title: 'Aflevering',
+    body: 'McDonald’s i Frederiksværk åbnede til tiden den 22. december 2016. Tilbygningen i Sønderborg blev afleveret før tid. Vi er med til sidste hæksnit.',
+    who: 'Hele teamet',
+    link: { href: '/projekter/mcdonalds/', label: 'Se McDonald’s-casen' },
+  },
+];
+---
+
+<section class="blueprint theme-ink" aria-labelledby="bp-title" data-blueprint>
+  <div class="wrap">
+    <header class="bp-head grid">
+      <p class="eyebrow">Sådan arbejder vi</p>
+      <h2 id="bp-title" class="h2">Fra første streg<br /><span class="accent">til færdig bygning</span></h2>
+      <p class="lead muted">
+        Én rådgiver gennem hele forløbet. Scroll gennem de seks faser, vi leder jeres projekt igennem – og se tegningen blive til virkelighed.
+      </p>
+    </header>
+
+    <div class="bp-body">
+      <div class="bp-stage" aria-hidden="false">
+        <div class="bp-frame">
+          <div class="bp-meta mono" aria-hidden="true">
+            <span>Tegning nr. VP-01</span>
+            <span class="bp-phase-label"><span data-bp-num>01</span> / 06 · <span data-bp-name>{phases[0]!.title}</span></span>
+          </div>
+
+          <div class="bp-canvas">
+          <svg class="bp-svg" viewBox="0 0 960 640" role="img" aria-labelledby="bp-svg-title bp-svg-desc" data-active="1">
+            <title id="bp-svg-title">Teknisk tegning af en bygning, der opbygges fase for fase</title>
+            <desc id="bp-svg-desc">
+              Tegningen viser terræn og akser, byggelinje og maksimal højde fra lokalplanen, fundamenter, søjler og tag,
+              udbudsfagene, facade og ventilation – og ender i et foto af en færdig bygning.
+            </desc>
+
+            <!-- grid paper -->
+            <defs>
+              <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.08"></path>
+              </pattern>
+              <marker id="bp-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M2 8L8 2" stroke="currentColor" stroke-width="1.4"></path>
+              </marker>
+            </defs>
+            <rect width="960" height="640" fill="url(#bp-grid)"></rect>
+
+            <!-- 01 BEHOV: terrain, axes, plot, program -->
+            <g class="ph ph-1">
+              <path class="draw heavy" pathLength="1" d="M40 520H920"></path>
+              <path class="draw" pathLength="1" d="M40 528l12-8M64 528l12-8M88 528l12-8M112 528l12-8M136 528l12-8M824 528l12-8M848 528l12-8M872 528l12-8M896 528l12-8"></path>
+              <path class="draw dash" pathLength="1" d="M200 92V560M380 92V560M560 92V560M740 92V560"></path>
+              <g class="lbl">
+                <circle cx="200" cy="74" r="14"></circle><circle cx="380" cy="74" r="14"></circle>
+                <circle cx="560" cy="74" r="14"></circle><circle cx="740" cy="74" r="14"></circle>
+                <text x="200" y="79" text-anchor="middle">A</text><text x="380" y="79" text-anchor="middle">B</text>
+                <text x="560" y="79" text-anchor="middle">C</text><text x="740" y="79" text-anchor="middle">D</text>
+              </g>
+              <path class="draw fade" pathLength="1" marker-start="url(#bp-tick)" marker-end="url(#bp-tick)" d="M80 600H880"></path>
+              <g class="lbl"><text x="480" y="592" text-anchor="middle">GRUND</text><text x="44" y="512">±0,00</text></g>
+              <path class="draw" pathLength="1" d="M58 118h170v74H58z"></path>
+              <g class="lbl small"><text x="70" y="142">PROGRAM</text><text x="70" y="162">behov · økonomi</text><text x="70" y="180">lovgivning · tid</text></g>
+            </g>
+
+            <!-- 02 MYNDIGHED: building line, height limit, approval stamp -->
+            <g class="ph ph-2">
+              <path class="draw dash accent-line" pathLength="1" d="M140 104V540"></path>
+              <path class="draw dash accent-line" pathLength="1" d="M120 232H900"></path>
+              <g class="lbl accent-text">
+                <text transform="translate(132 470) rotate(-90)">BYGGELINJE</text>
+                <text x="900" y="222" text-anchor="end">MAKS. HØJDE · LOKALPLAN</text>
+              </g>
+              <g class="stamp" transform="rotate(-12 842 128)">
+                <circle class="draw accent-line" pathLength="1" cx="842" cy="128" r="46"></circle>
+                <circle class="draw accent-line" pathLength="1" cx="842" cy="128" r="39"></circle>
+                <g class="lbl accent-text"><text x="842" y="124" text-anchor="middle">GODKENDT</text><text x="842" y="142" text-anchor="middle" class="tiny">MYNDIGHED</text></g>
+              </g>
+            </g>
+
+            <!-- 03 PROJEKTERING: foundations, columns, slab, roof, canopy, levels -->
+            <g class="ph ph-3">
+              <path class="draw" pathLength="1" d="M182 520v40h36v-40M362 520v40h36v-40M542 520v40h36v-40M722 520v40h36v-40"></path>
+              <path class="draw heavy" pathLength="1" d="M200 520V306M380 520V306M560 520V306M740 520V306"></path>
+              <path class="draw heavy" pathLength="1" d="M184 290H770v16H184z"></path>
+              <path class="draw" pathLength="1" d="M770 290l130-14v10l-130 20"></path>
+              <path class="draw" pathLength="1" d="M200 506H740"></path>
+              <path class="draw fade" pathLength="1" marker-start="url(#bp-tick)" marker-end="url(#bp-tick)" d="M168 306V520"></path>
+              <g class="lbl"><text x="186" y="282">OK TAG</text><text transform="translate(160 430) rotate(-90)">ETAGEHØJDE</text></g>
+            </g>
+
+            <!-- 04 UDBUD: trade call-outs -->
+            <g class="ph ph-4">
+              <path class="draw" pathLength="1" d="M290 298L300 254H360"></path>
+              <path class="draw" pathLength="1" d="M380 420L430 382H500"></path>
+              <path class="draw" pathLength="1" d="M620 506L640 548H720"></path>
+              <path class="draw" pathLength="1" d="M740 360L812 360"></path>
+              <path class="draw" pathLength="1" d="M200 545L120 610H70"></path>
+              <g class="lbl dots">
+                <circle cx="290" cy="298" r="4"></circle><circle cx="380" cy="420" r="4"></circle>
+                <circle cx="620" cy="506" r="4"></circle><circle cx="740" cy="360" r="4"></circle><circle cx="200" cy="545" r="4"></circle>
+              </g>
+              <g class="lbl tag">
+                <text x="304" y="248">TAG</text><text x="434" y="376">RÅHUS</text><text x="644" y="542">VVS</text>
+                <text x="818" y="364">EL</text><text x="72" y="604">FUNDAMENT</text>
+              </g>
+            </g>
+
+            <!-- 05 BYGGELEDELSE: facade, glazing, door, ventilation -->
+            <g class="ph ph-5">
+              <path class="draw" pathLength="1" d="M222 380h64v112h-64zM300 380h64v112h-64zM402 380h136v112H402zM582 380h64v112h-64zM660 412h60v94h-60z"></path>
+              <path class="draw" pathLength="1" d="M222 436h64M300 436h64M470 380v112M582 436h64M690 412v94"></path>
+              <path class="draw duct" pathLength="1" d="M214 334H726v22H214z"></path>
+              <path class="flow" d="M226 345H714"></path>
+              <g class="lbl"><text x="216" y="326">VENTILATION</text></g>
+            </g>
+          </svg>
+
+          <!-- 06 AFLEVERING: the real building -->
+          <figure class="bp-photo" data-bp-photo>
+            <Picture
+              src={photo}
+              alt="Færdig McDonald’s-restaurant med McCafé – projekteret og ledet af Vision+"
+              widths={[480, 800, 1033]}
+              sizes="(max-width: 860px) 92vw, 52vw"
+              formats={['avif', 'webp']}
+              loading="lazy"
+            />
+            <figcaption class="mono">Afleveret · McDonald’s Danmark</figcaption>
+          </figure>
+          </div>
+
+          <div class="bp-progress" aria-hidden="true"><span data-bp-bar></span></div>
+        </div>
+      </div>
+
+      <ol class="bp-steps" role="list">
+        {
+          phases.map((p, i) => (
+            <li class="bp-step" data-bp-step={i + 1}>
+              <span class="mono step-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3">{p.title}</h3>
+              <p>{p.body}</p>
+              <p class="mono muted who">{p.who}</p>
+              {p.link && (
+                <a class="link link--underlined step-link" href={p.link.href}>
+                  {p.link.label} →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blueprint { padding-block: var(--s-9) var(--s-8); }
+  .bp-head { row-gap: var(--s-5); margin-bottom: var(--s-8); }
+  .bp-head .eyebrow { grid-column: 1 / -1; }
+  .bp-head .h2 { grid-column: 1 / span 7; }
+  .bp-head .lead { grid-column: 8 / span 5; align-self: end; max-width: 36ch; }
+
+  .bp-body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s-8);
+  }
+  .bp-stage { grid-column: 2; grid-row: 1; }
+  .bp-steps { grid-column: 1; grid-row: 1; }
+
+  .bp-frame {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+    border: 1px solid var(--line);
+    background: var(--ink-2);
+    padding: var(--s-4);
+    color: var(--text-on-ink);
+  }
+  .bp-meta { display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+  .bp-phase-label { color: var(--sage); }
+  .bp-svg { width: 100%; height: auto; aspect-ratio: 3 / 2; overflow: visible; }
+
+  /* drawing styles */
+  .ph path, .ph circle { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
+  .ph .heavy { stroke-width: 2.25; }
+  .ph .dash { stroke-dasharray: 6 6; }
+  .ph .accent-line { stroke: var(--sage); }
+  .ph .lbl text { fill: currentColor; stroke: none; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; }
+  .ph .lbl.small text { font-size: 12px; }
+  .ph .lbl .tiny { font-size: 9px; }
+  .ph .lbl circle { fill: var(--ink-2); stroke: currentColor; stroke-width: 1.25; }
+  .ph .lbl.dots circle { fill: var(--sage); stroke: none; }
+  .ph .lbl.tag text { fill: var(--sage-bright); }
+  .ph .accent-text text { fill: var(--sage); }
+  .ph .duct { stroke: var(--sage); }
+  .flow { fill: none; stroke: var(--sage-bright); stroke-width: 2; stroke-dasharray: 3 14; opacity: 0.9; }
+  .bp-svg[data-active='5'] .flow, .bp-svg[data-active='6'] .flow { animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -34; } }
+
+  /* phases already passed recede, the active one is bright */
+  .js-bp .ph { transition: opacity var(--dur-3); }
+  .js-bp .bp-svg[data-active] .ph { opacity: 0.42; }
+  .js-bp .bp-svg[data-active='1'] .ph-1,
+  .js-bp .bp-svg[data-active='2'] .ph-2,
+  .js-bp .bp-svg[data-active='3'] .ph-3,
+  .js-bp .bp-svg[data-active='4'] .ph-4,
+  .js-bp .bp-svg[data-active='5'] .ph-5 { opacity: 1; }
+
+  .bp-photo { position: relative; margin-top: var(--s-4); }
+  .bp-photo :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .bp-photo figcaption { margin-top: var(--s-2); color: var(--muted); }
+  /* when animated, the photo overlays the drawing area instead of sitting below it */
+  .bp-canvas { position: relative; }
+  .js-bp .bp-photo { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); }
+  .js-bp .bp-photo :global(picture), .js-bp .bp-photo :global(img) { width: 100%; height: 100%; aspect-ratio: auto; }
+  .js-bp .bp-photo figcaption { position: absolute; left: var(--s-3); bottom: var(--s-3); margin: 0; padding: 0.35rem 0.6rem; background: var(--ink); color: var(--text-on-ink); }
+
+  .bp-progress { height: 2px; background: var(--line); margin-top: var(--s-4); }
+  .bp-progress span { display: block; height: 100%; background: var(--sage); transform-origin: left; transform: scaleX(var(--p, 1)); }
+
+  .bp-step { min-height: 72svh; padding-block: var(--s-6); border-top: 1px solid var(--line); display: grid; align-content: start; gap: var(--s-4); }
+  .bp-step:first-child { border-top: 0; padding-top: 0; }
+  .bp-step:last-child { min-height: 0; padding-bottom: var(--s-6); }
+  .bp-step p { max-width: 44ch; }
+  .step-num { color: var(--sage); }
+  .who { margin-top: var(--s-2); }
+  .step-link { justify-self: start; }
+  /* inactive steps stay AA-readable: only the heading dims, never below 4.5:1 */
+  .bp-step .h3, .bp-step .step-num { transition: color var(--dur-3); }
+  .js-bp .bp-step:not(.is-active) .h3 { color: var(--muted); }
+  .js-bp .bp-step:not(.is-active) .step-num { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .bp-head .h2, .bp-head .lead { grid-column: 1 / -1; }
+    .bp-body { grid-template-columns: minmax(0, 1fr); }
+    .bp-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--header-h); z-index: 2; margin-inline: calc(var(--margin) * -1); background: var(--ink); padding: var(--s-2) var(--margin) var(--s-3); }
+    .bp-frame { position: relative; top: 0; padding: var(--s-3); }
+    .bp-steps { grid-column: 1; grid-row: 2; }
+    .bp-step { min-height: 60svh; padding-top: var(--s-6); }
+    .bp-step:first-child { padding-top: var(--s-6); }
+    .bp-meta { font-size: 0.65rem; }
+  }
+  /* not enough height for a sticky drawing on short landscape phones: stack it */
+  @media (max-width: 860px) and (max-height: 560px) {
+    .bp-stage { position: relative; top: 0; }
+  }
+</style>
+
+<script>
+  import { initBlueprint } from '@/scripts/blueprint';
+  initBlueprint();
+</script>

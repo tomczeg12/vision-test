@@ -1,0 +1,141 @@
+---
+import { Picture } from 'astro:assets';
+import SplitText from '@/components/SplitText.astro';
+import hero from '@/assets/projects/lethal-harboore.jpg';
+import { company } from '@/data/company';
+---
+
+<section class="hero theme-ink" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <div class="meta mono" data-reveal="fade" style="--d:100">
+      <span>Rådgivende ingeniører · Hinnerup</span>
+      <span class="coords" aria-hidden="true">56.2391° N — 10.0975° Ø</span>
+    </div>
+
+    <!-- dimension ruler: the first line on the drawing board -->
+    <svg class="ruler" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" data-reveal="draw">
+      <path class="draw" pathLength="1" d="M0 8H1000"></path>
+      <path class="draw" pathLength="1" style="--i:2" d="M0 2V14M250 4V12M500 2V14M750 4V12M1000 2V14"></path>
+    </svg>
+
+    <div class="stage">
+      <figure class="window" data-reveal="clip" style="--d:450">
+        <Picture
+          src={hero}
+          alt="Lethal i Harboøre – idrætshal tildelt en olympisk bronzemedalje af IOC, med Vision+ som ingeniør"
+          widths={[640, 960, 1400, 1895]}
+          sizes="(max-width: 860px) 100vw, 64vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+          fetchpriority="high"
+          class="window-img"
+        />
+      </figure>
+      <!-- engineering dimension lines around the image (HTML lines: crisp at any aspect ratio) -->
+      <div class="dims" aria-hidden="true" data-reveal="fade" style="--d:150">
+        <span class="dim dim-top"></span><span class="dim dim-right"></span>
+        <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
+      </div>
+      <p class="caption mono" data-reveal="fade" style="--d:1300">
+        <span class="accent">●</span> Lethal, Harboøre — olympisk bronzemedalje (IOC)
+        <a href="/projekter/lethal-harboore/" class="link link--underlined">Se projektet</a>
+      </p>
+    </div>
+
+    <SplitText as="h1" id="hero-title" class="display mega title" text={'Fra vision\ntil virkelighed'} accent={[3]} delay={150} />
+
+    <div class="foot">
+      <p class="lead" data-reveal="fade" style="--d:800">
+        Vi er rådgivende ingeniører, der tager jeres byggeprojekt fra første idé gennem myndigheder, projektering og udbud –
+        til et færdigt byggeri. For lokale og globale virksomheder.
+      </p>
+      <div class="ctas" data-reveal="fade" style="--d:950">
+        <a href="/kontakt/" class="btn">Få en gratis projektvurdering <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={`tel:${company.phone}`} class="btn btn--ghost">Ring {company.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + var(--s-5));
+    padding-bottom: var(--s-7);
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+  .meta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--s-4); color: var(--muted); }
+  .ruler { grid-column: 1 / -1; width: 100%; height: 16px; margin-block: var(--s-3) var(--s-6); color: var(--line); }
+  .ruler path { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0.6; }
+
+  .stage { grid-column: 5 / -1; grid-row: 3; position: relative; align-self: start; }
+  .window { margin: 0; overflow: hidden; aspect-ratio: 2.2 / 1; background: var(--ink-3); }
+  .window :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .window :global(picture) { display: block; height: 100%; }
+  .dims { position: absolute; inset: 0; pointer-events: none; }
+  .dim, .tick { position: absolute; background: var(--sage); }
+  .dim-top { left: 0; right: 0; top: -14px; height: 1px; transform-origin: left; }
+  .dim-right { top: 0; bottom: 0; right: -14px; width: 1px; transform-origin: top; }
+  .tick { width: 1px; height: 13px; }
+  .t1 { left: 0; top: -20px; } .t2 { right: 0; top: -20px; }
+  .t3 { right: -20px; top: 0; width: 13px; height: 1px; } .t4 { right: -20px; bottom: 0; width: 13px; height: 1px; }
+  :global(.motion) .dim-top { transform: scaleX(0); transition: transform 1400ms var(--ease-in-out) 200ms; }
+  :global(.motion) .dim-right { transform: scaleY(0); transition: transform 1100ms var(--ease-in-out) 900ms; }
+  :global(.motion) .dims.is-in .dim { transform: none; }
+  /* caption sits on the image, top-left, so it never collides with the headline */
+  .caption {
+    position: absolute; left: var(--s-3); top: var(--s-3); z-index: 1;
+    display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4);
+    padding: 0.45rem 0.7rem; background: rgb(13 20 23 / 0.82); color: var(--text-on-ink);
+  }
+  .caption .accent { color: var(--sage); }
+
+  .title {
+    grid-column: 1 / -1; grid-row: 4;
+    margin-top: calc(var(--fs-mega) * -0.62);
+    position: relative; z-index: 1;
+    color: var(--text-on-ink);
+    pointer-events: none;
+  }
+  .title :global(.accent) { color: var(--sage); }
+
+  .foot {
+    grid-column: 1 / -1; grid-row: 5;
+    display: grid; grid-template-columns: subgrid;
+    margin-top: var(--s-6); row-gap: var(--s-5); align-items: end;
+  }
+  .foot .lead { grid-column: 1 / span 6; max-width: 46ch; color: var(--muted); }
+  .ctas { grid-column: 8 / -1; display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: flex-end; }
+
+  /* Scroll-linked parallax — CSS only, progressive enhancement */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .window :global(img) { animation: hero-par linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+      @keyframes hero-par { to { transform: translateY(14%) scale(1.08); } }
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .stage { grid-column: 3 / -1; }
+    .foot .lead { grid-column: 1 / -1; }
+    .ctas { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .hero { min-height: auto; }
+    .coords { display: none; }
+    .stage { grid-column: 1 / -1; }
+    .window { aspect-ratio: 4 / 3; }
+    .title { margin-top: var(--s-5); }
+    .dims { display: none; }
+    .caption { position: static; margin-top: var(--s-3); padding: 0; background: none; color: var(--muted); }
+    .caption .accent { display: none; }
+    .ctas .btn { flex: 1 1 100%; justify-content: space-between; }
+  }
+</style>

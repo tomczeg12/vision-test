@@ -1,0 +1,93 @@
+---
+import Wordmark from './Wordmark.astro';
+import { company, nav } from '@/data/company';
+import { services } from '@/data/services';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer theme-ink">
+  <div class="wrap">
+    <div class="top grid">
+      <div class="intro">
+        <p class="h3">Fra første streg på tegnebrættet til sidste hæksnit.</p>
+        <a class="btn" href="/kontakt/">Få en gratis projektvurdering <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <nav class="col" aria-labelledby="f-services">
+        <h2 id="f-services" class="mono muted">Ydelser</h2>
+        <ul role="list">
+          {services.map((s) => <li><a class="link" href={`/ydelser/#${s.id}`}>{s.title}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="col" aria-labelledby="f-company">
+        <h2 id="f-company" class="mono muted">Vision+</h2>
+        <ul role="list">
+          {nav.map((n) => <li><a class="link" href={n.href}>{n.label}</a></li>)}
+          <li><a class="link" href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <section class="col" aria-labelledby="f-contact">
+        <h2 id="f-contact" class="mono muted">Kontakt</h2>
+        <address>
+          <a class="link" href={company.mapsUrl} rel="noopener" target="_blank">
+            {company.address.street}<br />{company.address.postalCode} {company.address.city}<span class="sr-only"> (åbner Google Maps i nyt vindue)</span>
+          </a>
+          <a class="link" href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+          <a class="link" href={`mailto:${company.email}`}>{company.email}</a>
+          <span class="muted">Åbningstider {company.hours}</span>
+        </address>
+        <ul class="social" role="list">
+          <li><a class="link" href={company.social.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (nyt vindue)</span></a></li>
+          <li><a class="link" href={company.social.facebook} rel="noopener" target="_blank">Facebook<span class="sr-only"> (nyt vindue)</span></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="mark" aria-hidden="true"><Wordmark /></div>
+
+    <div class="legal">
+      <p class="mono">© {year} {company.legalName} · CVR {company.cvrDisplay}</p>
+      <ul role="list" class="mono">
+        <li><a class="link" href="/forretningsbetingelser/">Forretningsbetingelser</a></li>
+        <li><a class="link" href="/privatlivspolitik/">Privatlivspolitik</a></li>
+        <li><a class="link" href="/cookiepolitik/">Cookiepolitik</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-top: var(--s-9); overflow: hidden; }
+  .top { row-gap: var(--s-7); padding-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
+  .intro { grid-column: span 5; display: grid; gap: var(--s-6); align-content: start; justify-items: start; }
+  .intro .h3 { max-width: 16ch; }
+  .col { grid-column: span 2; }
+  .col:last-child { grid-column: span 3; }
+  .col h2 { margin-bottom: var(--s-4); }
+  .col ul { display: grid; gap: var(--s-2); }
+  address { font-style: normal; display: grid; gap: var(--s-2); justify-items: start; }
+  .social { display: flex; gap: var(--s-5); margin-top: var(--s-5); }
+  .mark {
+    font-size: clamp(5rem, 26vw, 30rem);
+    line-height: 0.8;
+    margin-block: var(--s-7) calc(var(--s-4) * -1);
+    color: var(--ink-3);
+    --accent: var(--sage);
+    user-select: none;
+  }
+  .mark :global(.wordmark) { width: 100%; }
+  .legal {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4);
+    padding-block: var(--s-5); border-top: 1px solid var(--line); color: var(--muted);
+  }
+  .legal ul { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+  @media (max-width: 1080px) {
+    .intro { grid-column: 1 / -1; }
+    .col, .col:last-child { grid-column: span 4; }
+  }
+  @media (max-width: 640px) {
+    .col, .col:last-child { grid-column: 1 / -1; }
+  }
+</style>

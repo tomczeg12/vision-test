@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Intro from '@/components/home/Intro.astro';
+import ProcessBlueprint from '@/components/ProcessBlueprint.astro';
+import ServiceIndex from '@/components/home/ServiceIndex.astro';
+import FeaturedProjects from '@/components/home/FeaturedProjects.astro';
+import Clients from '@/components/home/Clients.astro';
+import People from '@/components/home/People.astro';
+import CtaBand from '@/components/CtaBand.astro';
+---
+
+<BaseLayout
+  title="Vision+ · Rådgivende ingeniører – fra vision til virkelighed"
+  description="Vision+ er rådgivende ingeniører i Hinnerup. Vi leder byggeprojekter fra idé, myndighed og projektering til udbud, byggeledelse og aflevering – for bl.a. McDonald’s, Q8 og AAB."
+  headerTone="ink"
+>
+  <Hero />
+  <Intro />
+  <ProcessBlueprint />
+  <ServiceIndex />
+  <FeaturedProjects />
+  <Clients />
+  <People />
+  <CtaBand />
+</BaseLayout>

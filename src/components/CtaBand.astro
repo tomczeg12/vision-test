@@ -1,0 +1,53 @@
+---
+import { company } from '@/data/company';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Gør jeres vision til virkelighed',
+  text = 'Book en uforpligtende samtale med vores eksperter og få en gratis projektvurdering af jeres næste byggeprojekt.',
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap grid">
+    <p class="mono kicker">Aftal et møde · Gratis projektvurdering</p>
+    <h2 id="cta-title" class="h1 title">{title}</h2>
+    <p class="lead text">{text}</p>
+    <div class="actions">
+      <a href="/kontakt/" class="btn">Start her <span class="arrow" aria-hidden="true">→</span></a>
+      <a href={`tel:${company.phone}`} class="big-link">{company.phoneDisplay}</a>
+      <a href={`mailto:${company.email}`} class="big-link">{company.email}</a>
+    </div>
+  </div>
+  <svg class="lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" data-reveal="draw">
+    <path class="draw" pathLength="1" d="M0 360 C 300 360 420 120 700 120 S 1100 300 1200 40" style="--i:0"></path>
+    <path class="draw" pathLength="1" d="M0 390 C 320 390 460 160 720 160 S 1120 330 1200 90" style="--i:2"></path>
+  </svg>
+</section>
+
+<style>
+  .cta {
+    --fg: var(--ink); --muted: #2c3b34; --line: rgb(13 20 23 / 0.25); --accent: var(--ink); --bg: var(--sage);
+    position: relative; overflow: hidden;
+    background: var(--sage); color: var(--ink);
+    padding-block: var(--s-9);
+  }
+  .cta .btn { --btn-bg: var(--ink); --btn-fg: var(--paper); }
+  .cta .btn::before { background: var(--paper); }
+  .cta .btn:hover, .cta .btn:focus-visible { color: var(--ink); }
+  .kicker { grid-column: 1 / -1; margin-bottom: var(--s-5); }
+  .title { grid-column: 1 / span 10; position: relative; z-index: 1; }
+  .text { grid-column: 1 / span 6; margin-top: var(--s-6); color: var(--muted); position: relative; z-index: 1; }
+  .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-7); margin-top: var(--s-7); position: relative; z-index: 1; }
+  .big-link { font-size: var(--fs-h4); font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .big-link:hover { border-bottom-width: 3px; padding-bottom: 0; }
+  .cta :focus-visible { outline-color: var(--ink); }
+  .lines { position: absolute; right: 0; bottom: 0; width: 70%; height: 80%; pointer-events: none; }
+  .lines path { fill: none; stroke: rgb(13 20 23 / 0.28); stroke-width: 1.2; }
+  @media (max-width: 860px) {
+    .title, .text { grid-column: 1 / -1; }
+    .lines { width: 100%; opacity: 0.6; }
+  }
+</style>

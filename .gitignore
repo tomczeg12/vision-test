@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+qa/screenshots/
+qa/lighthouse/
+.env
+.env.*
+!.env.example
+.DS_Store

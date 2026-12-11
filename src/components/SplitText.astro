@@ -1,0 +1,40 @@
+---
+/**
+ * Build-time word splitter for masked typographic reveals.
+ * Renders real text (no aria tricks needed) — words are wrapped in spans.
+ * Use `\n` in `text` to force line breaks.
+ */
+interface Props {
+  text: string;
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
+  class?: string;
+  delay?: number;
+  id?: string;
+  /** Word indexes (0-based, across lines) to render in the accent colour */
+  accent?: number[];
+}
+const { text, as: Tag = 'h2', class: className = '', delay = 0, id, accent = [] } = Astro.props;
+const lines = text.split('\n').map((l) => l.trim().split(/\s+/).filter(Boolean));
+let i = 0;
+---
+
+<Tag class:list={['split', className]} data-reveal="split" style={`--d:${delay}`} id={id}>
+  {
+    lines.map((words, li) => (
+      <>
+        {words.map((w, wi) => {
+          const idx = i++;
+          return (
+            <>
+              <span class="w" style={`--i:${idx}`}>
+                <span class:list={{ accent: accent.includes(idx) }}>{w}</span>
+              </span>
+              {wi < words.length - 1 ? ' ' : ''}
+            </>
+          );
+        })}
+        {li < lines.length - 1 ? <br /> : null}
+      </>
+    ))
+  }
+</Tag>

@@ -1,0 +1,49 @@
+---
+/**
+ * Typeset Vision+ wordmark (vector, inherits currentColor).
+ * NOTE: stand-in for the official logo, which is only available as a raster
+ * webp on the old site. Replace with the official vector file when supplied.
+ */
+interface Props {
+  class?: string;
+  subline?: boolean;
+}
+const { class: className = '', subline = false } = Astro.props;
+---
+
+<span class:list={['wordmark', className]} aria-hidden="true">
+  <span class="wm-word">Vision</span><svg class="wm-plus" viewBox="0 0 10 10" focusable="false"
+    ><path d="M4 0h2v4h4v2H6v4H4V6H0V4h4z" fill="currentColor"></path></svg
+  >
+  {subline && <span class="wm-sub">Rådgivende<br />ingeniører</span>}
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.06em;
+    font-weight: 900;
+    font-stretch: 62%;
+    letter-spacing: -0.03em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+  .wm-plus {
+    width: 0.5em;
+    height: 0.5em;
+    margin-top: -0.12em;
+    color: var(--accent, var(--sage));
+    flex: none;
+  }
+  .wm-sub {
+    margin-left: 0.6em;
+    padding-top: 0.08em;
+    font-weight: 500;
+    font-stretch: 90%;
+    font-size: 0.32em;
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+</style>

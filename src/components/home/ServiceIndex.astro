@@ -1,0 +1,127 @@
+---
+import { getImage } from 'astro:assets';
+import { services } from '@/data/services';
+
+interface Props {
+  heading?: string;
+}
+const { heading = 'Seks discipliner. Én rådgiver.' } = Astro.props;
+
+// Small preview images for the pointer-following hover reveal (desktop only).
+const previews = await Promise.all(
+  services.map((s) => getImage({ src: s.image, width: 560, format: 'webp', quality: 72 })),
+);
+---
+
+<section class="services section theme-paper" aria-labelledby="svc-title" data-svc>
+  <div class="wrap">
+    <div class="head grid">
+      <p class="eyebrow">Ydelser</p>
+      <h2 id="svc-title" class="h2">{heading}</h2>
+      <p class="muted intro">
+        Skræddersyede løsninger til alle byggebehov. Fra start til slut guider vi jer gennem hele byggeprocessen og sikrer,
+        at jeres behov bliver mødt.
+      </p>
+    </div>
+
+    <ol class="list" role="list">
+      {
+        services.map((s, i) => (
+          <li data-reveal="fade" style={`--d:${i * 70}`}>
+            <a href={`/ydelser/#${s.id}`} class="row" data-preview={previews[i]!.src}>
+              <span class="mono num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="title">{s.title}</span>
+              <span class="summary">{s.summary}</span>
+              <span class="go" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <div class="preview" aria-hidden="true" data-svc-preview><img alt="" width="280" height="186" /></div>
+</section>
+
+<style>
+  .head { row-gap: var(--s-5); margin-bottom: var(--s-8); }
+  .head .eyebrow { grid-column: 1 / -1; }
+  .head .h2 { grid-column: 1 / span 8; }
+  .head .intro { grid-column: 9 / span 4; align-self: end; max-width: 38ch; }
+
+  .list { border-top: 1px solid var(--line); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 5fr) 3rem;
+    gap: var(--gutter);
+    align-items: center;
+    padding-block: clamp(1.25rem, 0.8rem + 1.6vw, 2.25rem);
+    isolation: isolate;
+  }
+  .row::before {
+    content: ''; position: absolute; inset: 0 calc(var(--margin) * -1); z-index: -1;
+    background: var(--ink); transform: scaleY(0); transform-origin: bottom;
+    transition: transform 500ms var(--ease-out);
+  }
+  .num { color: var(--muted); }
+  .title {
+    font-size: clamp(2rem, 1.3rem + 3vw, 4.25rem); font-weight: 800; font-stretch: var(--stretch-display);
+    letter-spacing: var(--tracking-display); line-height: 0.95;
+    transition: transform 500ms var(--ease-out);
+  }
+  .summary { color: var(--muted); max-width: 46ch; }
+  .go { justify-self: end; transition: transform 500ms var(--ease-out); }
+  .row, .row .num, .row .summary { transition: color 300ms; }
+  .row:hover::before, .row:focus-visible::before { transform: scaleY(1); }
+  .row:hover, .row:focus-visible { color: var(--text-on-ink); }
+  .row:hover .num, .row:focus-visible .num { color: var(--sage); }
+  .row:hover .summary, .row:focus-visible .summary { color: var(--muted-on-ink); }
+  .row:hover .title, .row:focus-visible .title { transform: translateX(0.6rem); }
+  .row:hover .go, .row:focus-visible .go { transform: translateX(-0.25rem) rotate(-45deg); color: var(--sage); }
+  .row:focus-visible { outline-offset: -3px; }
+
+  .preview {
+    position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none;
+    width: 280px; aspect-ratio: 3 / 2; overflow: hidden;
+    opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.85);
+    transition: opacity 250ms, transform 400ms var(--ease-out);
+  }
+  .preview img { width: 100%; height: 100%; object-fit: cover; }
+  .preview.is-on { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .head .h2, .head .intro { grid-column: 1 / -1; }
+    .row { grid-template-columns: 2.5rem minmax(0, 1fr) 2rem; row-gap: var(--s-2); }
+    .summary { grid-column: 2 / 3; font-size: var(--fs-small); }
+    .go { grid-row: 1; grid-column: 3; }
+  }
+</style>
+
+<script>
+  // Pointer-following preview image (fine pointers + motion only).
+  const root = document.querySelector<HTMLElement>('[data-svc]');
+  const box = root?.querySelector<HTMLElement>('[data-svc-preview]');
+  const img = box?.querySelector('img');
+  const ok = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+  if (root && box && img && ok) {
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, active = false;
+    const loop = () => {
+      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+      box.style.transform = `translate3d(${cx + 40}px, ${cy - 120}px, 0) scale(${active ? 1 : 0.85}) rotate(${Math.max(-6, Math.min(6, (x - cx) * 0.05))}deg)`;
+      raf = active || Math.abs(x - cx) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+    const start = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    root.querySelectorAll<HTMLAnchorElement>('[data-preview]').forEach((row) => {
+      row.addEventListener('pointerenter', (e) => {
+        img.src = row.dataset.preview!;
+        if (!active) { cx = x = e.clientX; cy = y = e.clientY; }
+        active = true; box.classList.add('is-on'); start();
+      });
+      row.addEventListener('pointerleave', () => { active = false; box.classList.remove('is-on'); });
+    });
+    root.addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; if (active) start(); }, { passive: true });
+  }
+</script>

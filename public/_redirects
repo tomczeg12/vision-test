@@ -1,0 +1,20 @@
+# Legacy WordPress routes -> new information architecture (301 = permanent)
+/services-ny/            /ydelser/                     301
+/services-ny             /ydelser/                     301
+/raadgivning/            /ydelser/                     301
+/om-vision/              /om-os/                       301
+/om-vision               /om-os/                       301
+/profil/                 /om-os/                       301
+/kontakt-os-ny/          /kontakt/                     301
+/kontakt-os-ny           /kontakt/                     301
+/services/               /projekter/                   301
+/mcdonalds/              /projekter/mcdonalds/         301
+/f24/                    /projekter/q8-f24/            301
+/aab/                    /projekter/aab/               301
+/forside-ny-udgave/      /                             301
+/test/                   /                             301
+/test-2/                 /                             301
+/hello-world/            /                             301
+/feed/                   /                             301
+/wp-admin/*              /                             301
+/wp-content/*            /                             301

@@ -1,0 +1,66 @@
+---
+import SplitText from '@/components/SplitText.astro';
+import { stats } from '@/data/company';
+const fmt = new Intl.NumberFormat('da-DK');
+---
+
+<section class="intro section theme-paper" aria-labelledby="intro-title">
+  <div class="wrap grid">
+    <p class="eyebrow label">Vision+ på 20 sekunder</p>
+    <SplitText
+      as="h2"
+      id="intro-title"
+      class="h3 statement"
+      text="Vi omsætter komplekse byggeprojekter til løsninger, der forbedrer hverdagen for dem, der bruger bygningerne."
+    />
+    <div class="aside" data-reveal="fade" style="--d:300">
+      <p>
+        Hos Vision+ får I teknisk ekspertise og et team, der er nærværende og tilgængeligt. Vi går i gang med det samme, vi
+        holder, hvad vi lover, og vi udfordrer gerne de traditionelle løsninger.
+      </p>
+      <a class="link link--underlined" href="/om-os/">Mød menneskerne bag →</a>
+    </div>
+
+    <dl class="stats" aria-label="Vision+ i tal">
+      {
+        stats.map((s, i) => (
+          <div class="stat" data-reveal="fade" style={`--d:${i * 120}`}>
+            <dt class="mono muted">{s.label}</dt>
+            <dd class="display">
+              <span data-count={s.value}>{fmt.format(s.value)}</span>
+              {s.suffix && <span class="suffix">{s.suffix}</span>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="note mono muted" data-reveal="fade">Få hænder, mange projekter: 8 medarbejdere bag mere end 2.100 fuldførte projekter.</p>
+  </div>
+</section>
+
+<style>
+  .label { grid-column: 1 / span 3; padding-top: 0.6em; align-self: start; }
+  .statement { grid-column: 4 / span 9; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 4rem); max-width: 22ch; }
+  .aside { grid-column: 4 / span 5; margin-top: var(--s-7); display: grid; gap: var(--s-4); justify-items: start; color: var(--muted); }
+  .aside p { max-width: 48ch; }
+  .stats {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: var(--s-9);
+    border-top: 1px solid var(--line);
+  }
+  .stat { padding: var(--s-5) var(--s-4) 0 0; border-right: 1px solid var(--line); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-3); }
+  .stat:not(:first-child) { padding-left: var(--s-4); }
+  .stat:last-child { border-right: 0; }
+  .stat dd { font-size: clamp(3.5rem, 2rem + 6vw, 9rem); font-variant-numeric: tabular-nums; }
+  .suffix { color: var(--accent); }
+  .note { grid-column: 1 / -1; margin-top: var(--s-6); }
+  @media (max-width: 860px) {
+    .label, .statement, .aside { grid-column: 1 / -1; }
+    .statement { margin-top: var(--s-4); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3) { padding-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: var(--s-5); }
+  }
+</style>

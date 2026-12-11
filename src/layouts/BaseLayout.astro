@@ -1,0 +1,109 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { company } from '@/data/company';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Tone behind the header at the top of the page */
+  headerTone?: 'ink' | 'paper';
+  ogImage?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD nodes for this page */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, headerTone = 'paper', ogImage = '/og/default.png', noindex = false, schema = [] } = Astro.props;
+const site = Astro.site ?? new URL('https://visionplus.dk');
+const canonical = new URL(Astro.url.pathname, site).href;
+const fullTitle = title.includes('Vision+') ? title : `${title} · Vision+ Rådgivende ingeniører`;
+const ogUrl = new URL(ogImage, site).href;
+
+const orgId = `${site.origin}/#organization`;
+const graph = [
+  {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': orgId,
+    name: `${company.name} ${company.tagline}`,
+    legalName: company.legalName,
+    url: site.origin + '/',
+    logo: `${site.origin}/favicon.svg`,
+    image: `${site.origin}/og/default.png`,
+    email: company.email,
+    telephone: company.phoneDisplay,
+    vatID: `DK${company.cvr}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: company.address.street,
+      postalCode: company.address.postalCode,
+      addressLocality: company.address.city,
+      addressCountry: company.address.countryCode,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
+    founder: company.founders.map((name) => ({ '@type': 'Person', name })),
+    numberOfEmployees: { '@type': 'QuantitativeValue', value: 8 },
+    areaServed: { '@type': 'Country', name: 'Danmark' },
+    sameAs: [company.social.linkedin, company.social.facebook],
+  },
+  { '@type': 'WebSite', '@id': `${site.origin}/#website`, url: site.origin + '/', name: 'Vision+', inLanguage: 'da-DK', publisher: { '@id': orgId } },
+  ...schema,
+];
+---
+
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0d1417" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:site_name" content="Vision+ Rådgivende ingeniører" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      // Motion is opt-in: content is only pre-hidden for reveal when JS runs and
+      // the visitor has not asked for reduced motion. A failsafe un-hides it.
+      (function () {
+        var d = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+          d.classList.add('motion');
+          setTimeout(function () { if (!window.__vpMotion) d.classList.remove('motion'); }, 2500);
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Spring til indhold</a>
+    <Header tone={headerTone} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initReveals } from '@/scripts/reveal';
+      initReveals();
+    </script>
+  </body>
+</html>

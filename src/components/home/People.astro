@@ -1,0 +1,68 @@
+---
+import { Picture } from 'astro:assets';
+import SplitText from '@/components/SplitText.astro';
+import { team } from '@/data/team';
+---
+
+<section class="people section theme-ink" aria-labelledby="people-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="eyebrow">Folk før tal</p>
+      <SplitText as="h2" id="people-title" class="h2" text={'Når I ringer,\ntager vi telefonen.'} accent={[3, 4]} />
+      <div class="text" data-reveal="fade" style="--d:200">
+        <p class="lead">
+          For 15 år siden startede Thor og Rolf Vision+ ved Thors køkkenbord – fordi de ville arbejde med det, der virkelig
+          betyder noget: mennesker og passionen for faget.
+        </p>
+        <p class="muted">
+          I dag er vi otte. Projektledere, ingeniør, konstruktør, tegner og jurist – samlet om én ting: at styre jeres projekt
+          i mål uden overflødig sagsgang, med fokus på det, der giver størst værdi – økonomisk og funktionelt.
+        </p>
+        <a class="link link--underlined" href="/om-os/">Mød hele teamet →</a>
+      </div>
+    </div>
+
+    <ul class="faces" role="list">
+      {
+        team.map((p, i) => (
+          <li data-reveal="clip" style={`--d:${i * 70}`}>
+            <a href="/om-os/#team" class="face">
+              <Picture src={p.image} alt="" widths={[220, 360]} sizes="(max-width: 860px) 24vw, 11vw" formats={['avif', 'webp']} loading="lazy" />
+              <span class="tag">
+                <span class="nm">{p.name}</span>
+                <span class="mono rl">{p.role}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .copy { grid-column: 1 / span 6; display: grid; gap: var(--s-6); align-content: start; }
+  .text { display: grid; gap: var(--s-4); justify-items: start; max-width: 50ch; }
+  .faces { grid-column: 8 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); align-self: center; }
+  .faces li:nth-child(4n + 2), .faces li:nth-child(4n + 4) { transform: translateY(var(--s-6)); }
+  .face { position: relative; display: block; overflow: hidden; }
+  .face :global(img) {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%;
+    filter: grayscale(1) contrast(1.05); transition: filter 600ms, transform 900ms var(--ease-out);
+  }
+  .face:hover :global(img), .face:focus-visible :global(img) { filter: none; transform: scale(1.05); }
+  .tag {
+    position: absolute; inset: auto 0 0 0; padding: var(--s-2);
+    background: linear-gradient(transparent, rgb(13 20 23 / 0.9));
+    display: grid; gap: 2px; font-size: 0.8rem; line-height: 1.2;
+    opacity: 0; transform: translateY(8px); transition: opacity 400ms, transform 400ms var(--ease-out);
+  }
+  .nm { font-weight: 650; }
+  .rl { font-size: 0.6rem; color: var(--muted); }
+  .face:hover .tag, .face:focus-visible .tag { opacity: 1; transform: none; }
+  @media (max-width: 1080px) {
+    .copy { grid-column: 1 / -1; }
+    .faces { grid-column: 1 / -1; margin-top: var(--s-7); }
+  }
+  @media (hover: none) { .face :global(img) { filter: none; } }
+</style>

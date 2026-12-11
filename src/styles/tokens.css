@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Vision+ design tokens — single source of truth for colour, type, space,
+   motion. Components consume these; never hard-code values elsewhere.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-wdth.woff2') format('woff2-variations'), url('/fonts/archivo-wdth.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+/* Metric-matched fallback to limit layout shift while Archivo loads */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 88%;
+  descent-override: 22%;
+}
+
+:root {
+  /* Colour — ink / paper / sage (sage sampled from the Vision+ logo) */
+  --ink: #0d1417;
+  --ink-2: #141f23;
+  --ink-3: #1d2a2f;
+  --paper: #f2f0ea;
+  --paper-2: #e7e4db;
+  --white: #fbfaf7;
+  --sage: #9bb99c;          /* brand accent — on ink */
+  --sage-bright: #b7d1b6;
+  --sage-deep: #3d5c43;     /* accent text on paper (AA) */
+  --signal: #d9ff6a;        /* rare highlight: focus ring on dark */
+
+  --text-on-paper: var(--ink);
+  --muted-on-paper: #4b5559;
+  --line-on-paper: rgb(13 20 23 / 0.16);
+  --text-on-ink: #eeece6;
+  --muted-on-ink: #a7b0ae;
+  --line-on-ink: rgb(238 236 230 / 0.16);
+
+  /* Typography */
+  --font-sans: 'Archivo', 'Archivo Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-mono: 0.75rem;
+  --fs-small: 0.875rem;
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.4rem);
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --fs-h3: clamp(1.6rem, 1.3rem + 1.3vw, 2.4rem);
+  --fs-h2: clamp(2.4rem, 1.6rem + 3.6vw, 5.2rem);
+  --fs-h1: clamp(3.2rem, 1.6rem + 7vw, 9.5rem);
+  --fs-mega: clamp(3.6rem, 1rem + 11vw, 14rem);
+
+  --stretch-display: 72%;
+  --stretch-heading: 82%;
+  --lh-display: 0.88;
+  --lh-heading: 0.98;
+  --lh-body: 1.6;
+  --tracking-display: -0.025em;
+  --tracking-mono: 0.06em;
+
+  /* Space (4px base, fluid at the top end) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --s-9: clamp(5rem, 3rem + 8vw, 10rem);
+  --s-10: clamp(6rem, 3rem + 12vw, 14rem);
+
+  /* Layout */
+  --max: 1680px;
+  --margin: clamp(1.25rem, 0.5rem + 3.5vw, 4.5rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --header-h: 4.5rem;
+  --radius: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+  --dur-4: 1200ms;
+}
