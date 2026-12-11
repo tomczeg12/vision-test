@@ -36,7 +36,7 @@ import { company } from '@/data/company';
         <span class="dim dim-top"></span><span class="dim dim-right"></span>
         <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
       </div>
-      <p class="caption mono" data-reveal="fade" style="--d:1300">
+      <p class="caption mono">
         <span class="accent">●</span> Lethal, Harboøre — olympisk bronzemedalje (IOC)
         <a href="/projekter/lethal-harboore/" class="link link--underlined">Se projektet</a>
       </p>
@@ -123,6 +123,7 @@ import { company } from '@/data/company';
   }
 
   @media (max-width: 1080px) {
+    .hero { min-height: auto; padding-bottom: var(--s-8); }
     .stage { grid-column: 3 / -1; }
     .foot .lead { grid-column: 1 / -1; }
     .ctas { grid-column: 1 / -1; justify-content: flex-start; }
