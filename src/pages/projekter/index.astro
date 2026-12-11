@@ -1,0 +1,122 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { projects } from '@/data/projects';
+
+const sectors = [...new Set(projects.map((p) => p.sector))];
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9æøå]+/g, '-');
+---
+
+<BaseLayout
+  title="Projekter og referencer"
+  description="Udvalgte projekter fra Vision+: servicestationer for Q8 og F24, restauranter for McDonald’s, renovering for AAB, trappen i Kalø Slotsruin og Lethal i Harboøre."
+>
+  <PageHero
+    eyebrow="Projekter"
+    title={'Fra idé\ntil virkelighed'}
+    lead="Se, hvordan vores løsninger har taget form – fra servicestationer og restauranter til almene boliger, idrætsanlæg og en middelalderborg."
+  />
+
+  <section class="section theme-paper projects" aria-labelledby="list-title" data-filter>
+    <div class="wrap">
+      <h2 id="list-title" class="sr-only">Alle projekter</h2>
+      <div class="filters" role="group" aria-label="Filtrér efter branche">
+        <button type="button" class="chip" aria-pressed="true" data-f="alle">Alle <span class="mono">{projects.length}</span></button>
+        {
+          sectors.map((s) => (
+            <button type="button" class="chip" aria-pressed="false" data-f={slugify(s)}>
+              {s} <span class="mono">{projects.filter((p) => p.sector === s).length}</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+      <ol class="rows" role="list">
+        {
+          projects.map((p, i) => (
+            <li class="prow" data-sector={slugify(p.sector)}>
+              <a href={`/projekter/${p.slug}/`}>
+                <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
+                <span class="thumb">
+                  <Picture src={p.hero.image} alt="" widths={[320, 560]} sizes="(max-width: 860px) 100vw, 22vw" formats={['avif', 'webp']} loading={i < 3 ? 'eager' : 'lazy'} />
+                </span>
+                <span class="body">
+                  <span class="h3 ttl">{p.title}</span>
+                  <span class="muted ex">{p.excerpt}</span>
+                </span>
+                <span class="meta mono">
+                  <span>{p.sector}</span>
+                  {p.location && <span class="muted">{p.location}</span>}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .projects { padding-top: var(--s-6); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-7); }
+  .chip {
+    display: inline-flex; gap: var(--s-2); align-items: baseline;
+    padding: var(--s-2) var(--s-4); border: 1px solid var(--line); border-radius: var(--radius);
+    font-weight: 500; transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2);
+  }
+  .chip .mono { color: var(--muted); }
+  .chip:hover { border-color: var(--fg); }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip[aria-pressed='true'] .mono { color: var(--sage); }
+  .rows { border-top: 1px solid var(--line); }
+  .prow { border-bottom: 1px solid var(--line); }
+  .prow[hidden] { display: none; }
+  .prow a {
+    display: grid; grid-template-columns: 3rem minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    gap: var(--gutter); align-items: start; padding-block: var(--s-6);
+  }
+  .idx { color: var(--muted); padding-top: 0.4rem; }
+  .thumb { display: block; overflow: hidden; }
+  .thumb :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 900ms var(--ease-out), filter 600ms; filter: saturate(0.85); }
+  .prow a:hover .thumb :global(img) { transform: scale(1.05); filter: none; }
+  .body { display: grid; gap: var(--s-3); }
+  .ttl { transition: color var(--dur-2); }
+  .prow a:hover .ttl { color: var(--accent); }
+  .ex { max-width: 56ch; }
+  .meta { display: grid; gap: var(--s-2); justify-items: end; text-align: right; padding-top: 0.4rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .prow.is-entering { animation: rowin 600ms var(--ease-out) both; }
+    @keyframes rowin { from { opacity: 0; transform: translateY(16px); } }
+  }
+  @media (max-width: 860px) {
+    .prow a { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .idx { display: none; }
+    .meta { justify-items: start; text-align: left; grid-row: 2; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filter]');
+  if (root) {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-sector]')];
+    const status = root.querySelector<HTMLElement>('[data-filter-status]')!;
+    const apply = (f: string) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+      let n = 0;
+      rows.forEach((r) => {
+        const show = f === 'alle' || r.dataset.sector === f;
+        if (show) { n++; if (r.hidden) { r.hidden = false; r.classList.remove('is-entering'); void r.offsetWidth; r.classList.add('is-entering'); } }
+        else r.hidden = true;
+      });
+      status.textContent = `Viser ${n} projekt${n === 1 ? '' : 'er'}`;
+    };
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.f!)));
+  }
+</script>

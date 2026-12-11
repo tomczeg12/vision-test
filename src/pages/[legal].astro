@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+
+/** Legal pages — text ported verbatim from visionplus.dk (src/content/legal). */
+export async function getStaticPaths() {
+  const files = import.meta.glob<{ frontmatter: { title: string; description: string }; Content: any }>('../content/legal/*.md', { eager: true });
+  return Object.entries(files).map(([path, mod]) => ({
+    params: { legal: path.split('/').pop()!.replace('.md', '') },
+    props: { mod },
+  }));
+}
+const { mod } = Astro.props as { mod: { frontmatter: { title: string; description: string }; Content: any } };
+const { Content, frontmatter } = mod;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <PageHero eyebrow="Juridisk" title={frontmatter.title} />
+  <section class="section theme-paper legal">
+    <div class="wrap grid">
+      <nav class="side mono" aria-label="Juridiske sider">
+        <ul role="list">
+          <li><a class="link" href="/forretningsbetingelser/" aria-current={Astro.params.legal === 'forretningsbetingelser' ? 'page' : undefined}>Forretningsbetingelser</a></li>
+          <li><a class="link" href="/privatlivspolitik/" aria-current={Astro.params.legal === 'privatlivspolitik' ? 'page' : undefined}>Privatlivspolitik</a></li>
+          <li><a class="link" href="/cookiepolitik/" aria-current={Astro.params.legal === 'cookiepolitik' ? 'page' : undefined}>Cookiepolitik</a></li>
+        </ul>
+      </nav>
+      <div class="prose body"><Content /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { padding-top: var(--s-6); }
+  .side { grid-column: 1 / span 3; }
+  .side ul { display: grid; gap: var(--s-3); position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .side [aria-current='page'] { color: var(--accent); background-size: 100% 1px; }
+  .body { grid-column: 5 / span 7; }
+  @media (max-width: 860px) {
+    .side, .body { grid-column: 1 / -1; }
+    .side { margin-bottom: var(--s-7); }
+    .side ul { position: static; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  }
+</style>

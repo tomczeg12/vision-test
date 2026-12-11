@@ -1,0 +1,146 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SplitText from '@/components/SplitText.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { projects, type Project } from '@/data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: projects[(i + 1) % projects.length]! } }));
+}
+interface Props { project: Project; next: Project }
+const { project: p, next } = Astro.props;
+
+const schema = [
+  {
+    '@type': 'CreativeWork',
+    name: p.title,
+    about: p.sector,
+    description: p.excerpt,
+    creator: { '@id': 'https://visionplus.dk/#organization' },
+    ...(p.location ? { locationCreated: { '@type': 'Place', name: p.location } } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Forside', item: 'https://visionplus.dk/' },
+      { '@type': 'ListItem', position: 2, name: 'Projekter', item: 'https://visionplus.dk/projekter/' },
+      { '@type': 'ListItem', position: 3, name: p.title, item: `https://visionplus.dk/projekter/${p.slug}/` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${p.title} – case`} description={p.excerpt} headerTone="ink" schema={schema}>
+  <article>
+    <header class="chero theme-ink">
+      <div class="wrap grid">
+        <nav class="crumbs mono" aria-label="Brødkrumme">
+          <a class="link" href="/projekter/">Projekter</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.sector}</span>
+        </nav>
+        <SplitText as="h1" class="h1 t" text={p.title} />
+        <p class="lead muted ex" data-reveal="fade" style="--d:300">{p.excerpt}</p>
+        <dl class="facts-meta" data-reveal="fade" style="--d:450">
+          <div><dt class="mono muted">Bygherre</dt><dd>{p.client}</dd></div>
+          {p.location && <div><dt class="mono muted">Sted</dt><dd>{p.location}</dd></div>}
+          {p.period && <div><dt class="mono muted">Periode</dt><dd>{p.period}</dd></div>}
+          <div><dt class="mono muted">Vores rolle</dt><dd>{p.roles.join(', ')}</dd></div>
+          {p.collaborators && <div><dt class="mono muted">I samarbejde med</dt><dd>{p.collaborators.join(', ')}</dd></div>}
+        </dl>
+      </div>
+      <figure class="cover wrap" data-reveal="clip">
+        <Picture src={p.hero.image} alt={p.hero.alt} widths={[640, 1000, 1400, 1900]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+      </figure>
+    </header>
+
+    {
+      p.facts && (
+        <section class="facts theme-paper" aria-label="Nøgletal">
+          <div class="wrap">
+            <dl class="fgrid">
+              {p.facts.map((f, i) => (
+                <div data-reveal="fade" style={`--d:${i * 120}`}>
+                  <dt class="muted">{f.label}</dt>
+                  <dd class="display v">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )
+    }
+
+    <div class="chapters theme-paper">
+      {
+        p.chapters.map((c, i) => (
+          <section class:list={['chap', 'wrap', { flip: i % 2 === 1 }]} aria-labelledby={`c${i}`}>
+            <div class="ctext">
+              <p class="mono muted">{String(i + 1).padStart(2, '0')}</p>
+              <h2 id={`c${i}`} class="h3">{c.title}</h2>
+              <div class="prose">{c.body.map((b) => <p>{b}</p>)}</div>
+            </div>
+            {c.figure && (
+              <figure class="cfig" data-reveal="clip">
+                <Picture src={c.figure.image} alt={c.figure.alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" formats={['avif', 'webp']} loading="lazy" />
+              </figure>
+            )}
+          </section>
+        ))
+      }
+      {
+        p.links && (
+          <div class="wrap links">
+            {p.links.map((l) => (
+              <a class="link link--underlined" href={l.href} rel="noopener" target="_blank">
+                {l.label} <span class="sr-only">(åbner i nyt vindue)</span> ↗
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </article>
+
+  <nav class="next theme-white" aria-label="Næste projekt">
+    <a href={`/projekter/${next.slug}/`} class="wrap nlink">
+      <span class="mono muted">Næste projekt</span>
+      <span class="h2 ntitle">{next.title} <span aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+
+  <CtaBand title="Har I et lignende projekt?" />
+</BaseLayout>
+
+<style>
+  .chero { padding-top: calc(var(--header-h) + var(--s-7)); }
+  .crumbs { grid-column: 1 / -1; color: var(--muted); margin-bottom: var(--s-6); display: flex; gap: var(--s-2); }
+  .t { grid-column: 1 / span 10; font-size: clamp(2.8rem, 1.5rem + 5.5vw, 8rem); }
+  .ex { grid-column: 1 / span 6; margin-top: var(--s-6); max-width: 50ch; }
+  .facts-meta { grid-column: 8 / -1; grid-row: 3; margin-top: var(--s-6); display: grid; gap: var(--s-3); align-self: end; }
+  .facts-meta div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .cover { margin-top: var(--s-8); padding-inline: 0; max-width: none; overflow: hidden; }
+  .cover :global(img) { width: 100%; height: min(78svh, 56vw); object-fit: cover; }
+  .facts { padding-block: var(--s-8) 0; }
+  .fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .fgrid > div { border-top: 2px solid var(--fg); padding-top: var(--s-4); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-3); }
+  .v { font-size: clamp(3rem, 2rem + 4vw, 6.5rem); color: var(--accent); }
+  .chap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--s-9) 0; align-items: start; }
+  .ctext { grid-column: 1 / span 6; display: grid; gap: var(--s-4); }
+  .cfig { grid-column: 8 / -1; margin: 0; overflow: hidden; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+  .cfig :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .flip .ctext { grid-column: 7 / -1; }
+  .flip .cfig { grid-column: 1 / span 5; grid-row: 1; }
+  .links { padding-block: var(--s-7) 0; display: flex; gap: var(--s-6); }
+  .chapters { padding-bottom: var(--s-9); }
+  .next { border-top: 1px solid var(--line); }
+  .nlink { display: grid; gap: var(--s-3); padding-block: var(--s-8); }
+  .ntitle { transition: color var(--dur-2); }
+  .nlink:hover .ntitle { color: var(--accent); }
+  @media (max-width: 860px) {
+    .t, .ex, .facts-meta { grid-column: 1 / -1; grid-row: auto; }
+    .facts-meta div { grid-template-columns: 1fr; gap: var(--s-1); }
+    .fgrid { grid-template-columns: 1fr; }
+    .ctext, .cfig, .flip .ctext, .flip .cfig { grid-column: 1 / -1; grid-row: auto; }
+    .cfig { position: static; margin-top: var(--s-6); }
+  }
+</style>

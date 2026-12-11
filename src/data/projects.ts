@@ -1,11 +1,9 @@
 import type { ImageMetadata } from 'astro';
 import q8Motorvej from '@/assets/projects/q8-motorvej.jpg';
 import q8Vask1 from '@/assets/projects/q8-vaskehal-1.jpg';
-import q8Vask2 from '@/assets/projects/q8-vaskehal-2.jpg';
 import idsLng from '@/assets/projects/ids-lng-padborg.jpg';
 import f24Light from '@/assets/projects/f24-light.jpg';
 import q8TilF24 from '@/assets/projects/q8-til-f24.jpg';
-import f24Station from '@/assets/projects/f24-station.jpg';
 import mcBrabrand from '@/assets/projects/mcdonalds-brabrand.jpg';
 import mcDanmark from '@/assets/projects/mcdonalds-danmark.jpg';
 import mcSonderborg from '@/assets/projects/mcdonalds-soenderborg.jpg';
@@ -15,7 +13,6 @@ import aabViborg from '@/assets/projects/aab-viborggaarden.jpg';
 import lethal from '@/assets/projects/lethal-harboore.jpg';
 import lethal2 from '@/assets/projects/lethal-harboore-2.jpg';
 import kalo from '@/assets/projects/kaloe-slotsruin.jpg';
-import kalo1 from '@/assets/projects/kaloe-trappe-1.jpg';
 import kalo2 from '@/assets/projects/kaloe-trappe-2.jpg';
 import hasle from '@/assets/projects/hasle-sognegaard.jpg';
 import jelling from '@/assets/projects/jelling-sognehus.jpg';
@@ -206,7 +203,7 @@ export const projects: Project[] = [
           'Vi startede med at 3D-scanne ruinen. 3D-modellering og -beregning blev en essentiel del af samarbejdet – for at sikre tolerancerne mod den gamle ruin, og som en måde at kommunikere den komplekse geometri mellem alle parter.',
           'Trappen blev gentegnet ikke mindre end 72 gange og er kun fæstnet i fire punkter, så tårnet ikke tager skade – og så trappen kan fjernes igen, hvis ønsket opstår.',
         ],
-        figure: { image: kalo1, alt: 'Trappen i Kalø Slotsruins tårn set nedefra' },
+        figure: { image: kalo2, alt: 'Trappekonstruktionen i Kalø Slotsruins tårn' },
       },
     ],
     featured: true,
@@ -280,8 +277,5 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-/** Extra imagery used on the homepage reel. */
-export const reelImages = { f24Station, q8Vask2, kalo2 };
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

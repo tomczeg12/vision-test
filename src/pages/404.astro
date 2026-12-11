@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Siden findes ikke" description="Siden blev ikke fundet." headerTone="ink" noindex>
+  <section class="nf theme-ink">
+    <div class="wrap">
+      <p class="mono muted">Fejl 404 · Tegning mangler</p>
+      <h1 class="mega display">Her er ingen<br /><span class="accent">bygning – endnu</span></h1>
+      <p class="lead muted">Siden, du leder efter, er flyttet eller findes ikke. Vores nye hjemmeside har fået nye adresser.</p>
+      <ul role="list" class="go">
+        <li><a class="btn" href="/">Til forsiden <span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="btn btn--ghost" href="/ydelser/">Ydelser</a></li>
+        <li><a class="btn btn--ghost" href="/projekter/">Projekter</a></li>
+        <li><a class="btn btn--ghost" href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { min-height: 90svh; padding-top: calc(var(--header-h) + var(--s-8)); padding-bottom: var(--s-8); }
+  .nf .wrap { display: grid; gap: var(--s-6); }
+  .mega { font-size: clamp(3rem, 1rem + 8vw, 10rem); }
+  .lead { max-width: 46ch; }
+  .go { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+</style>

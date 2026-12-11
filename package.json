@@ -8,8 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:e2e": "node scripts/qa.mjs",
-    "images": "node scripts/optimize-images.mjs"
+    "test:visual": "node scripts/qa.mjs",
+    "test:interactions": "node scripts/interactions.mjs",
+    "assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
     "astro": "^7.5.0",

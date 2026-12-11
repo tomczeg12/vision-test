@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import { company } from '@/data/company';
+import { team } from '@/data/team';
+const direct = team.filter((t) => ['Thor Kappel', 'Rolf Dixen', 'Claus Mols Jensen'].includes(t.name));
+---
+
+<BaseLayout
+  title="Kontakt – få en gratis projektvurdering"
+  description="Kontakt Vision+ Rådgivende ingeniører på +45 2088 6654 eller info@visionplus.dk. Trigevej 20, 8382 Hinnerup. Book en uforpligtende samtale om jeres næste byggeprojekt."
+  schema={[{ '@type': 'ContactPage', name: 'Kontakt Vision+', about: { '@id': 'https://visionplus.dk/#organization' } }]}
+>
+  <PageHero
+    eyebrow="Kontakt"
+    title={'Lad os udvikle\njeres vision sammen'}
+    lead="Vi er klar til at omsætte jeres idéer til konkrete løsninger. Book en uforpligtende samtale og få en gratis projektvurdering."
+  />
+
+  <section class="section theme-paper contact" aria-labelledby="form-t">
+    <div class="wrap grid">
+      <div class="formcol">
+        <h2 id="form-t" class="h3">Skriv til os</h2>
+        <ContactForm />
+      </div>
+
+      <aside class="info" aria-labelledby="info-t">
+        <h2 id="info-t" class="mono muted">Direkte kontakt</h2>
+        <a class="big" href={`tel:${company.phone}`}>{company.phoneDisplay}</a>
+        <a class="big" href={`mailto:${company.email}`}>{company.email}</a>
+        <dl class="dl">
+          <div><dt class="mono muted">Adresse</dt><dd><a class="link link--underlined" href={company.mapsUrl} rel="noopener" target="_blank">{company.address.street}, {company.address.postalCode} {company.address.city}<span class="sr-only"> (Google Maps, nyt vindue)</span></a></dd></div>
+          <div><dt class="mono muted">Åbningstider</dt><dd>{company.hours}</dd></div>
+          <div><dt class="mono muted">CVR</dt><dd>{company.cvrDisplay}</dd></div>
+          <div><dt class="mono muted">Følg os</dt><dd class="soc"><a class="link link--underlined" href={company.social.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (nyt vindue)</span></a> <a class="link link--underlined" href={company.social.facebook} rel="noopener" target="_blank">Facebook<span class="sr-only"> (nyt vindue)</span></a></dd></div>
+        </dl>
+        <h2 class="mono muted sub">Eller ring direkte til</h2>
+        <ul role="list" class="direct">
+          {direct.map((t) => (
+            <li>
+              <span class="n">{t.name}</span>
+              <span class="mono muted r">{t.role}</span>
+              {t.phone && <a class="link" href={`tel:${t.phone}`}>{t.phoneDisplay}</a>}
+              <a class="link" href={`mailto:${t.email}`}>{t.email}</a>
+            </li>
+          ))}
+        </ul>
+        <a class="link link--underlined" href="/om-os/#team">Se hele teamet →</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { padding-top: var(--s-6); }
+  .formcol { grid-column: 1 / span 7; display: grid; gap: var(--s-6); align-content: start; }
+  .info { grid-column: 9 / -1; display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
+  .big { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem); font-weight: 800; font-stretch: var(--stretch-heading); letter-spacing: -0.015em; line-height: 1.1; border-bottom: 2px solid var(--accent); }
+  .big:hover { color: var(--accent); }
+  .dl { display: grid; gap: var(--s-3); width: 100%; margin-top: var(--s-4); }
+  .dl div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--s-3); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .soc { display: flex; gap: var(--s-4); }
+  .sub { margin-top: var(--s-6); }
+  .direct { display: grid; gap: var(--s-4); width: 100%; }
+  .direct li { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: var(--s-3); justify-items: start; }
+  .n { font-weight: 650; }
+  .r { font-size: 0.7rem; }
+  @media (max-width: 960px) {
+    .formcol, .info { grid-column: 1 / -1; }
+    .info { margin-top: var(--s-8); }
+  }
+</style>

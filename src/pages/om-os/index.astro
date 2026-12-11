@@ -1,0 +1,125 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+import SplitText from '@/components/SplitText.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { team } from '@/data/team';
+import { stats } from '@/data/company';
+import story from '@/assets/photos/tag-inspektion.jpg';
+
+const fmt = new Intl.NumberFormat('da-DK');
+const schema = team.map((t) => ({
+  '@type': 'Person', name: t.name, jobTitle: t.role, email: t.email, worksFor: { '@id': 'https://visionplus.dk/#organization' },
+  ...(t.linkedin ? { sameAs: [t.linkedin] } : {}),
+}));
+---
+
+<BaseLayout
+  title="Om Vision+ – folk før tal"
+  description="Vision+ blev startet af Thor Kappel og Rolf Dixen ved et køkkenbord for 15 år siden. Mød teamet af projektledere, ingeniør, konstruktør, tegner og jurist bag projekterne."
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Om Vision+"
+    title={'Folk før tal –\nsådan arbejder vi'}
+    lead="Vi er ikke som alle andre ingeniørvirksomheder. Selvfølgelig har vi styr på det tekniske, men vi har endnu bedre styr på menneskerne bag projekterne."
+  />
+
+  <section class="section theme-paper principles" aria-labelledby="pr-t">
+    <div class="wrap grid">
+      <h2 id="pr-t" class="sr-only">Vores principper</h2>
+      <ol class="plist" role="list">
+        <li data-reveal="fade"><span class="mono accent">01</span><h3 class="h4">Når I ringer, tager vi telefonen.</h3><p class="muted">Gode løsninger starter med nærvær, tilgængelighed og samarbejde.</p></li>
+        <li data-reveal="fade" style="--d:100"><span class="mono accent">02</span><h3 class="h4">Vi går i gang med det samme.</h3><p class="muted">Uden overflødig sagsgang – kundens ønsker og behov er altid i centrum.</p></li>
+        <li data-reveal="fade" style="--d:200"><span class="mono accent">03</span><h3 class="h4">Fra første streg til sidste hæksnit.</h3><p class="muted">Hele processen fortjener samme omhu – også de sidste detaljer.</p></li>
+        <li data-reveal="fade" style="--d:300"><span class="mono accent">04</span><h3 class="h4">Vi holder, hvad vi lover.</h3><p class="muted">Gennemsigtighed, effektivitet og dialog – over for både kunder og ansatte.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="story theme-ink section" aria-labelledby="story-t">
+    <div class="wrap grid">
+      <div class="stext">
+        <p class="eyebrow">Vores historie</p>
+        <SplitText as="h2" id="story-t" class="h2" text={'Da drømmene\nikke passede ind'} accent={[2, 3, 4]} />
+        <div class="prose">
+          <p class="lead">For 15 år siden sad Thor og Rolf i hver deres job i store ingeniørvirksomheder. På papiret så det godt ud – men der manglede fokus på det, der virkelig betyder noget: mennesker og passionen for arbejdet.</p>
+          <p class="muted">Så de skabte deres egen verden. Ved Thors køkkenbord begyndte de at lægge fundamentet for Vision+, og det første år byggede de alt op fra bunden. Fokus var klart fra starten: at forstå og analysere kundernes behov, så de kunne levere løsninger uden overflødig sagsgang.</p>
+          <p class="muted">Det er stadig kernen. Vi er projektledere, der ikke bare forstår kundernes behov, men sikrer, at hvert projekt forløber smidigt og effektivt – med fokus på det, der giver størst værdi, både økonomisk og funktionelt. Vores speciale er energirenovering og nytænkning, og vi følger ikke gamle metoder, bare fordi de har været brugt før.</p>
+        </div>
+      </div>
+      <figure class="simg" data-reveal="clip">
+        <Picture src={story} alt="To fra Vision+ gennemgår tekniske anlæg på et tag" widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 40vw" formats={['avif', 'webp']} loading="lazy" />
+      </figure>
+      <dl class="mini">
+        {stats.map((s) => <div><dt class="mono muted">{s.label}</dt><dd class="display">{fmt.format(s.value)}{s.suffix}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="team" class="section theme-paper" aria-labelledby="team-t">
+    <div class="wrap">
+      <div class="thead">
+        <p class="eyebrow">Vores team</p>
+        <h2 id="team-t" class="h2">Drivkraften bag<br />vores projekter</h2>
+        <p class="muted">Teknisk dygtige og innovative mennesker, der arbejder tæt sammen. Ring eller skriv direkte til den, I har brug for.</p>
+      </div>
+      <ul class="people" role="list">
+        {
+          team.map((t, i) => (
+            <li class="person" data-reveal="fade" style={`--d:${(i % 4) * 90}`}>
+              <div class="ph">
+                <Picture src={t.image} alt={`Portræt af ${t.name}`} widths={[320, 520]} sizes="(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 25vw" formats={['avif', 'webp']} loading="lazy" />
+              </div>
+              <h3 class="h4">{t.name}</h3>
+              <p class="mono accent role">{t.role}</p>
+              <p class="muted bio">{t.bio}</p>
+              <ul class="contact" role="list">
+                <li><a class="link link--underlined" href={`mailto:${t.email}`}>{t.email}</a></li>
+                {t.phone && <li><a class="link" href={`tel:${t.phone}`}>{t.phoneDisplay}</a></li>}
+                {t.linkedin && <li><a class="link" href={t.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> – {t.name} (nyt vindue)</span></a></li>}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="jobs muted">Vil du være en del af holdet? <a class="link link--underlined" href="/jobs/">Se jobs hos Vision+ →</a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .principles { padding-top: var(--s-6); }
+  .plist { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .plist li { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-3); align-content: start; }
+  .stext { grid-column: 1 / span 6; display: grid; gap: var(--s-6); }
+  .simg { grid-column: 8 / -1; margin: 0; overflow: hidden; align-self: center; }
+  .simg :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .mini { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-8); }
+  .mini div { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .mini dd { font-size: clamp(2.4rem, 1.5rem + 3vw, 4.5rem); color: var(--sage); }
+  .thead { display: grid; gap: var(--s-5); margin-bottom: var(--s-8); max-width: 60ch; }
+  .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); }
+  .person { display: grid; gap: var(--s-2); align-content: start; }
+  .ph { overflow: hidden; margin-bottom: var(--s-3); }
+  .ph :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; filter: grayscale(0.85); transition: filter 600ms, transform 900ms var(--ease-out); }
+  .person:hover .ph :global(img) { filter: none; transform: scale(1.03); }
+  .role { font-size: 0.7rem; }
+  .bio { font-size: var(--fs-small); }
+  .contact { display: grid; gap: 2px; margin-top: var(--s-2); font-size: var(--fs-small); justify-items: start; }
+  .jobs { margin-top: var(--s-8); }
+  @media (max-width: 1080px) {
+    .plist, .mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stext, .simg { grid-column: 1 / -1; }
+    .simg { margin-top: var(--s-7); }
+    .simg :global(img) { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 600px) {
+    .plist { grid-template-columns: 1fr; }
+    .people { grid-template-columns: 1fr; }
+  }
+</style>

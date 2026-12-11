@@ -1,0 +1,29 @@
+---
+import SplitText from '@/components/SplitText.astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  tone?: 'paper' | 'ink';
+}
+const { eyebrow, title, lead, tone = 'paper' } = Astro.props;
+---
+
+<section class:list={['phero', `theme-${tone}`]}>
+  <div class="wrap grid">
+    <p class="eyebrow" data-reveal="fade">{eyebrow}</p>
+    <SplitText as="h1" class="h1 t" text={title} />
+    {lead && <p class="lead muted l" data-reveal="fade" style="--d:350">{lead}</p>}
+    <slot />
+    <div class="rule-line" data-reveal="rule" style="--d:200"></div>
+  </div>
+</section>
+
+<style>
+  .phero { padding-top: calc(var(--header-h) + var(--s-8)); padding-bottom: var(--s-7); }
+  .eyebrow { grid-column: 1 / -1; margin-bottom: var(--s-5); }
+  .t { grid-column: 1 / span 10; }
+  .l { grid-column: 1 / span 6; margin-top: var(--s-6); max-width: 52ch; }
+  .rule-line { grid-column: 1 / -1; height: 1px; background: var(--line); margin-top: var(--s-8); }
+  @media (max-width: 860px) { .t, .l { grid-column: 1 / -1; } }
+</style>

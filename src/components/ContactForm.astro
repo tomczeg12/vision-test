@@ -1,0 +1,188 @@
+---
+/**
+ * Contact form with honest submission:
+ *  - PUBLIC_FORM_ENDPOINT set  -> JSON POST; success shown only on a 2xx response.
+ *  - not set                   -> opens the visitor's e-mail client with a prefilled
+ *                                 message to info@visionplus.dk (labelled as such).
+ */
+import { services } from '@/data/services';
+import { company } from '@/data/company';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+
+<form class="cform" novalidate data-form data-endpoint={endpoint} data-email={company.email} aria-describedby="cf-note">
+  <div class="row two">
+    <div class="field">
+      <label for="cf-name">Navn <span aria-hidden="true">*</span></label>
+      <input id="cf-name" name="navn" type="text" autocomplete="name" required aria-describedby="cf-name-err" />
+      <p class="err" id="cf-name-err" data-err></p>
+    </div>
+    <div class="field">
+      <label for="cf-company">Virksomhed</label>
+      <input id="cf-company" name="virksomhed" type="text" autocomplete="organization" />
+    </div>
+  </div>
+  <div class="row two">
+    <div class="field">
+      <label for="cf-email">E-mail <span aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err" />
+      <p class="err" id="cf-email-err" data-err></p>
+    </div>
+    <div class="field">
+      <label for="cf-phone">Telefon</label>
+      <input id="cf-phone" name="telefon" type="tel" autocomplete="tel" />
+    </div>
+  </div>
+  <fieldset class="field">
+    <legend>Hvad drejer det sig om?</legend>
+    <div class="opts">
+      {
+        [...services.map((s) => ({ id: s.id, t: s.title })), { id: 'andet', t: 'Andet / ved ikke endnu' }].map((o) => (
+          <label class="opt">
+            <input type="radio" name="ydelse" value={o.t} data-id={o.id} />
+            <span>{o.t}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="cf-msg">Fortæl kort om projektet <span aria-hidden="true">*</span></label>
+    <textarea id="cf-msg" name="besked" rows="6" required aria-describedby="cf-msg-err cf-msg-hint"></textarea>
+    <p class="hint" id="cf-msg-hint">Fx type byggeri, adresse, tidsplan og hvor langt I er.</p>
+    <p class="err" id="cf-msg-err" data-err></p>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="cf-web">Lad dette felt stå tomt</label>
+    <input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="field">
+    <label class="check">
+      <input type="checkbox" name="samtykke" required aria-describedby="cf-consent-err" />
+      <span>Jeg accepterer, at Vision+ behandler mine oplysninger for at besvare henvendelsen, jf. <a class="link link--underlined" href="/privatlivspolitik/">privatlivspolitikken</a>. <span aria-hidden="true">*</span></span>
+    </label>
+    <p class="err" id="cf-consent-err" data-err></p>
+  </div>
+
+  <div class="submit">
+    <button class="btn" type="submit" data-submit>
+      <span data-label>{endpoint ? 'Send henvendelse' : 'Send via e-mail'}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="mono muted" id="cf-note">
+      {endpoint ? 'Vi svarer normalt inden for én arbejdsdag.' : 'Knappen åbner dit mailprogram med en udfyldt besked til ' + company.email + '.'}
+    </p>
+  </div>
+  <div class="status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+</form>
+
+<style>
+  .cform { display: grid; gap: var(--s-5); }
+  .row.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--gutter); }
+  .field { display: grid; gap: var(--s-2); border: 0; padding: 0; min-width: 0; }
+  label, legend { font-weight: 600; font-size: 0.95rem; }
+  legend { margin-bottom: var(--s-3); }
+  input[type='text'], input[type='email'], input[type='tel'], textarea {
+    width: 100%; padding: 0.85rem 0; background: transparent; border: 0; border-bottom: 1px solid var(--muted);
+    border-radius: 0; font-size: 1.125rem; transition: border-color var(--dur-2), box-shadow var(--dur-2);
+  }
+  textarea { resize: vertical; min-height: 8rem; }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--fg); box-shadow: 0 2px 0 0 var(--accent); }
+  [aria-invalid='true'] { border-color: #a1271c !important; }
+  .err { color: #a1271c; font-size: var(--fs-small); min-height: 0; }
+  .err:empty { display: none; }
+  .hint { font-size: var(--fs-small); color: var(--muted); }
+  .opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .opt { position: relative; font-weight: 500; }
+  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .opt span { display: inline-block; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius); transition: background-color var(--dur-2), color var(--dur-2); }
+  .opt input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt:hover span { border-color: var(--fg); }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); font-weight: 400; align-items: start; }
+  .check input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--ink); }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-3); }
+  .submit .mono { max-width: 40ch; }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
+  .status:empty { display: none; }
+  .status { padding: var(--s-4); border-left: 3px solid var(--accent); background: var(--paper-2); }
+  .status.is-error { border-color: #a1271c; }
+  @media (max-width: 640px) { .row.two { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  if (form) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const email = form.dataset.email!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+
+    // Preselect service from ?ydelse=<id> (links from the services page)
+    const pre = new URLSearchParams(location.search).get('ydelse');
+    if (pre) form.querySelector<HTMLInputElement>(`input[data-id="${CSS.escape(pre)}"]`)?.click();
+
+    const msgs: Record<string, string> = {
+      navn: 'Skriv venligst dit navn.',
+      email: 'Skriv en gyldig e-mailadresse, fx navn@firma.dk.',
+      besked: 'Fortæl os kort, hvad I har brug for hjælp til.',
+      samtykke: 'Du skal acceptere behandlingen af dine oplysninger, før vi kan modtage henvendelsen.',
+    };
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+    const errEl = (f: Element) => form.querySelector<HTMLElement>(`#${f.getAttribute('aria-describedby')?.split(' ')[0]}`);
+    const check = (f: HTMLInputElement | HTMLTextAreaElement) => {
+      const ok = f.checkValidity() && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
+      f.setAttribute('aria-invalid', String(!ok));
+      const e = errEl(f);
+      if (e) e.textContent = ok ? '' : msgs[f.name] ?? 'Feltet skal udfyldes.';
+      return ok;
+    };
+    fields.forEach((f) => f.addEventListener(f.type === 'checkbox' ? 'change' : 'blur', () => f.getAttribute('aria-invalid') && check(f)));
+
+    const show = (html: string, error = false) => {
+      status.classList.toggle('is-error', error);
+      status.innerHTML = html;
+      status.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const invalid = fields.filter((f) => !check(f));
+      if (invalid.length) { invalid[0]!.focus(); return; }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (data.website) return; // honeypot
+      delete data.website;
+
+      if (!endpoint) {
+        const subject = `Henvendelse fra hjemmesiden${data.ydelse ? ' – ' + data.ydelse : ''}`;
+        const body = [
+          data.besked, '', '—',
+          `Navn: ${data.navn}`, data.virksomhed && `Virksomhed: ${data.virksomhed}`,
+          `E-mail: ${data.email}`, data.telefon && `Telefon: ${data.telefon}`,
+          data.ydelse && `Emne: ${data.ydelse}`,
+        ].filter(Boolean).join('\n');
+        location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show(`Vi har forsøgt at åbne dit mailprogram med beskeden – husk at trykke <strong>send</strong> dér. Åbnede der ikke noget? Skriv direkte til <a class="link link--underlined" href="mailto:${email}">${email}</a> eller ring på <a class="link link--underlined" href="tel:+4520886654">+45 2088 6654</a>.`);
+        return;
+      }
+
+      btn.disabled = true; label.textContent = 'Sender …';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, _subject: 'Henvendelse fra visionplus.dk' }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('<strong>Tak – vi har modtaget din henvendelse.</strong> Vi vender tilbage hurtigst muligt.');
+      } catch {
+        show(`Beklager, beskeden kunne ikke sendes lige nu. Skriv i stedet til <a class="link link--underlined" href="mailto:${email}">${email}</a> eller ring på <a class="link link--underlined" href="tel:+4520886654">+45 2088 6654</a>.`, true);
+      } finally {
+        btn.disabled = false; label.textContent = 'Send henvendelse';
+      }
+    });
+  }
+</script>

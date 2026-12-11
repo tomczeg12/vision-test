@@ -1,0 +1,215 @@
+---
+/**
+ * Interactive building section ("snit"): each service is mapped to the part of
+ * a building it improves. Buttons (keyboard accessible, aria-pressed) highlight
+ * the zone in the drawing and swap the explanation. Without JS every zone is
+ * drawn and all six explanations are listed.
+ */
+import { services } from '@/data/services';
+---
+
+<section class="bsec theme-ink" aria-labelledby="bsec-title" data-bsec>
+  <div class="wrap">
+    <div class="head grid">
+      <p class="eyebrow">Interaktivt snit</p>
+      <h2 id="bsec-title" class="h2">Hvor i bygningen<br /><span class="accent">gør vi en forskel?</span></h2>
+      <p class="muted intro">Vælg en ydelse og se, hvilken del af byggeriet den handler om.</p>
+    </div>
+
+    <div class="layout">
+      <div class="controls" role="group" aria-label="Vælg ydelse">
+        {
+          services.map((s, i) => (
+            <button type="button" class="ctl" data-zone={s.id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="bsec-panel">
+              <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t">{s.title}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="drawing">
+        <svg viewBox="0 0 800 500" role="img" aria-labelledby="bsec-svg-t" data-active="byggeraadgivning">
+          <title id="bsec-svg-t">Bygningssnit med markering af den del af bygningen, den valgte ydelse vedrører</title>
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V8" stroke="currentColor" stroke-width="1" opacity="0.5"></path>
+            </pattern>
+          </defs>
+          <!-- base building -->
+          <g class="base">
+            <path d="M20 420H780"></path>
+            <path d="M180 420V170H620V420"></path>
+            <path d="M170 170H630"></path>
+            <path d="M180 300H620"></path>
+            <path d="M170 420h30v28h-30zM600 420h30v28h-30zM390 420h20v28h-20z"></path>
+            <path d="M240 330h60v60h-60zM330 330h60v60h-60zM510 330h60v60h-60zM240 200h60v70h-60zM510 200h60v70h-60z"></path>
+          </g>
+
+          <!-- 1 Byggerådgivning: plot, building line, permit document -->
+          <g class="zone" data-z="byggeraadgivning">
+            <path class="dash" d="M120 120V440"></path>
+            <path d="M40 460H760" class="dash"></path>
+            <path d="M40 60h70v86H40zM52 80h46M52 96h46M52 112h30"></path>
+            <circle cx="96" cy="132" r="9"></circle>
+            <text x="128" y="436" transform="rotate(-90 128 436)">BYGGELINJE</text>
+            <text x="40" y="482">GRUND · LOKALPLAN · MYNDIGHED</text>
+          </g>
+
+          <!-- 2 Energioptimering: solar panels, heat pump, insulated envelope -->
+          <g class="zone" data-z="energioptimering">
+            <path d="M200 170l20-30h90l-20 30M320 170l20-30h90l-20 30"></path>
+            <path d="M520 132h70v38h-70zM534 151a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"></path>
+            <rect x="180" y="170" width="10" height="250" fill="url(#hatch)" stroke="none"></rect>
+            <rect x="610" y="170" width="10" height="250" fill="url(#hatch)" stroke="none"></rect>
+            <text x="200" y="128">SOLCELLER</text><text x="520" y="122">VARMEPUMPE</text>
+          </g>
+
+          <!-- 3 Projektledelse: tower crane and schedule -->
+          <g class="zone" data-z="projektledelse">
+            <path d="M700 420V60M688 420V60M688 60h12M688 100l12-20M688 140l12-20M688 180l12-20M688 220l12-20M688 260l12-20M688 300l12-20M688 340l12-20M688 380l12-20"></path>
+            <path d="M560 60H780M694 40l-134 20M694 40l86 20M694 40V60"></path>
+            <path d="M600 60v40M592 100h16v10h-16z"></path>
+            <path d="M650 450h120M650 450v-6M690 450v-6M730 450v-6M770 450v-6"></path>
+            <text x="650" y="474">TID · BUDGET · KVALITET</text>
+          </g>
+
+          <!-- 4 Indeklima: ventilation duct and airflow -->
+          <g class="zone" data-z="indeklima">
+            <path d="M200 184h400v14H200z"></path>
+            <path d="M270 198c0 40 40 40 40 80M420 198c0 40 -40 40 -40 80M480 198c0 30 30 40 30 70"></path>
+            <path d="M304 270l6 10 6-10M374 270l6 10 6-10M504 262l6 10 6-10"></path>
+            <text x="204" y="216">LUFT · TEMPERATUR · VENTILATION</text>
+          </g>
+
+          <!-- 5 Renovering: balconies and facade refurbishment -->
+          <g class="zone" data-z="renovering">
+            <path d="M620 240h50M620 290h50M670 240v-28M670 290v-28M630 212h40M630 262h40"></path>
+            <path d="M620 370h50M670 370v-28M630 342h40"></path>
+            <path class="dash" d="M330 330h60v60h-60z" transform="translate(6 -6)"></path>
+            <text x="636" y="396">ALTANER · FACADE</text>
+          </g>
+
+          <!-- 6 LCA: material cycle -->
+          <g class="zone" data-z="lca">
+            <path d="M440 240a40 40 0 1 1 0.1 0"></path>
+            <path d="M436 232l8 8-10 4"></path>
+            <path d="M200 300h400v8H200z"></path>
+            <text x="418" y="285">CO₂</text>
+            <text x="204" y="326">MATERIALER · LIVSCYKLUS</text>
+          </g>
+        </svg>
+      </div>
+
+      <div id="bsec-panel" class="panels" aria-live="polite">
+        {
+          services.map((s, i) => (
+            <div class="panel" data-panel={s.id} hidden={i !== 0 ? true : undefined}>
+              <p class="mono accent">{s.zone}</p>
+              <h3 class="h4">{s.title}</h3>
+              <p class="muted">{s.summary}</p>
+              <a href={`#${s.id}`} class="link link--underlined">Læs om {s.title.toLowerCase()} →</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bsec { padding-block: var(--s-9); }
+  .head { row-gap: var(--s-5); margin-bottom: var(--s-7); }
+  .head .eyebrow { grid-column: 1 / -1; }
+  .head .h2 { grid-column: 1 / span 8; }
+  .head .intro { grid-column: 9 / span 4; align-self: end; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: var(--gutter); align-items: start; }
+  .controls { display: grid; border-top: 1px solid var(--line); }
+  .ctl {
+    display: flex; gap: var(--s-4); align-items: baseline; text-align: left;
+    padding: var(--s-4) var(--s-2); border-bottom: 1px solid var(--line);
+    color: var(--muted); transition: color var(--dur-2), padding var(--dur-3) var(--ease-out);
+  }
+  .ctl .t { font-size: var(--fs-h4); font-weight: 700; font-stretch: var(--stretch-heading); }
+  .ctl:hover { color: var(--fg); }
+  .ctl[aria-pressed='true'] { color: var(--fg); padding-left: var(--s-4); box-shadow: inset 2px 0 0 var(--sage); }
+  .ctl[aria-pressed='true'] .n { color: var(--sage); }
+  .ctl:focus-visible { outline-offset: -2px; }
+
+  .drawing { border: 1px solid var(--line); background: var(--ink-2); padding: var(--s-4); }
+  svg { width: 100%; height: auto; color: var(--text-on-ink); }
+  svg path, svg circle { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+  .base { opacity: 0.55; }
+  .zone { color: var(--muted); opacity: 0.35; transition: opacity 500ms, color 500ms; }
+  .zone text { fill: currentColor; stroke: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; opacity: 0; transition: opacity 500ms; }
+  .dash { stroke-dasharray: 6 6; }
+  svg[data-active='byggeraadgivning'] [data-z='byggeraadgivning'],
+  svg[data-active='energioptimering'] [data-z='energioptimering'],
+  svg[data-active='projektledelse'] [data-z='projektledelse'],
+  svg[data-active='indeklima'] [data-z='indeklima'],
+  svg[data-active='renovering'] [data-z='renovering'],
+  svg[data-active='lca'] [data-z='lca'] { opacity: 1; color: var(--sage); }
+  svg[data-active] .zone[data-z] text { opacity: 0; }
+  svg[data-active='byggeraadgivning'] [data-z='byggeraadgivning'] text,
+  svg[data-active='energioptimering'] [data-z='energioptimering'] text,
+  svg[data-active='projektledelse'] [data-z='projektledelse'] text,
+  svg[data-active='indeklima'] [data-z='indeklima'] text,
+  svg[data-active='renovering'] [data-z='renovering'] text,
+  svg[data-active='lca'] [data-z='lca'] text { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .zone.is-drawing path:not(.dash) { animation: zdraw 900ms var(--ease-out) both; }
+    @keyframes zdraw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+  }
+
+  .panels { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .panel { display: grid; gap: var(--s-3); justify-items: start; }
+
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .panels { grid-column: 2; }
+    .drawing { grid-column: 2; grid-row: 1; }
+    .controls { grid-row: 1 / span 2; }
+  }
+  @media (max-width: 760px) {
+    .head .h2, .head .intro { grid-column: 1 / -1; }
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .drawing, .panels, .controls { grid-column: 1; grid-row: auto; }
+    .controls { display: flex; overflow-x: auto; border-top: 0; gap: var(--s-2); scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); }
+    .ctl { flex: none; border: 1px solid var(--line); padding: var(--s-2) var(--s-3); }
+    .ctl .t { font-size: 1rem; }
+    .ctl[aria-pressed='true'] { padding-left: var(--s-3); box-shadow: inset 0 -2px 0 var(--sage); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bsec]').forEach((root) => {
+    const svg = root.querySelector('svg')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-zone]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    svg.querySelectorAll('.zone path:not(.dash)').forEach((p) => p.setAttribute('pathLength', '1'));
+    const select = (id: string) => {
+      svg.dataset.active = id;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.zone === id)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+      const zone = svg.querySelector(`[data-z="${id}"]`);
+      zone?.classList.remove('is-drawing');
+      void (zone as SVGElement | null)?.getBoundingClientRect();
+      zone?.classList.add('is-drawing');
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => select(b.dataset.zone!));
+      // arrow-key navigation between options
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = buttons[(i + d + buttons.length) % buttons.length]!;
+        next.focus();
+        select(next.dataset.zone!);
+      });
+      // preview on hover for fine pointers
+      b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && select(b.dataset.zone!));
+    });
+  });
+</script>

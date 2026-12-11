@@ -1,0 +1,89 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+import BuildingSection from '@/components/BuildingSection.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { services } from '@/data/services';
+
+const schema = [
+  {
+    '@type': 'ItemList',
+    name: 'Ydelser hos Vision+',
+    itemListElement: services.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: { '@type': 'Service', name: s.title, description: s.summary, provider: { '@id': 'https://visionplus.dk/#organization' }, areaServed: 'DK' },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Ydelser – byggerådgivning, energi, projektledelse, indeklima, renovering og LCA"
+  description="Byggerådgivning, energioptimering, projektledelse, indeklima, renovering og LCA-beregninger. Vision+ guider jer gennem hele byggeprocessen – fra idé til aflevering."
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Ydelser"
+    title={'Skræddersyede løsninger\ntil alle byggebehov'}
+    lead="Hos Vision+ gør vi det nemt for jer. Fra start til slut guider vi jer gennem hele byggeprocessen og sikrer, at jeres behov bliver mødt – med én rådgiver, der kender hele projektet."
+  >
+    <nav class="jump" aria-label="Gå til ydelse">
+      <ul role="list">
+        {services.map((s, i) => <li><a class="link mono" href={`#${s.id}`}>{String(i + 1).padStart(2, '0')} {s.title}</a></li>)}
+      </ul>
+    </nav>
+  </PageHero>
+
+  <BuildingSection />
+
+  <div class="theme-paper">
+    {
+      services.map((s, i) => (
+        <section id={s.id} class:list={['svc', 'wrap', { flip: i % 2 === 1 }]} aria-labelledby={`${s.id}-t`}>
+          <div class="num display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <div class="txt">
+            <h2 id={`${s.id}-t`} class="h2">{s.title}</h2>
+            <p class="lead">{s.body}</p>
+            <ul role="list" class="points">
+              {s.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <a class="btn" href={`/kontakt/?ydelse=${s.id}`}>Tal med os om {s.title.toLowerCase()} <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <figure class="img" data-reveal="clip">
+            <Picture src={s.image} alt={s.imageAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 45vw" formats={['avif', 'webp']} loading="lazy" />
+          </figure>
+        </section>
+      ))
+    }
+  </div>
+
+  <CtaBand title="Klar til at tage det næste skridt?" text="Lad os hjælpe jer med at realisere jeres byggeprojekter og optimere jeres løsninger. Få en gratis, uforpligtende projektvurdering." />
+</BaseLayout>
+
+<style>
+  .jump { grid-column: 1 / -1; margin-top: var(--s-7); }
+  .jump ul { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  .svc {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+    padding-block: var(--s-9); border-bottom: 1px solid var(--line); align-items: start;
+    scroll-margin-top: var(--header-h);
+  }
+  .num { grid-column: 1 / span 2; font-size: var(--fs-h2); color: var(--accent); }
+  .txt { grid-column: 3 / span 5; display: grid; gap: var(--s-5); justify-items: start; }
+  .img { grid-column: 9 / -1; margin: 0; overflow: hidden; }
+  .img :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .flip .txt { grid-column: 7 / span 6; }
+  .flip .img { grid-column: 2 / span 4; grid-row: 1; }
+  .flip .num { grid-column: 1 / span 1; }
+  .points { display: grid; border-top: 1px solid var(--line); width: 100%; }
+  .points li { padding-block: var(--s-3); border-bottom: 1px solid var(--line); display: flex; gap: var(--s-3); }
+  .points li::before { content: '+'; color: var(--accent); font-weight: 700; }
+  @media (max-width: 860px) {
+    .num, .txt, .img, .flip .txt, .flip .img, .flip .num { grid-column: 1 / -1; grid-row: auto; }
+    .img { margin-top: var(--s-6); }
+    .img :global(img) { aspect-ratio: 4 / 3; }
+    .num { margin-bottom: var(--s-4); }
+  }
+</style>

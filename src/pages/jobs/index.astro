@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/page/PageHero.astro';
+import { company } from '@/data/company';
+const subject = encodeURIComponent('Uopfordret ansøgning');
+---
+
+<BaseLayout
+  title="Jobs – bliv en del af Vision+"
+  description="Bliv en del af Vision+ Rådgivende ingeniører i Hinnerup. Ingen ledige stillinger lige nu – send en uopfordret ansøgning til info@visionplus.dk."
+>
+  <PageHero
+    eyebrow="Jobs"
+    title={'Bliv en del af\nVision+'}
+    lead="Vi er altid på udkig efter talentfulde og passionerede mennesker, der vil være med til at gøre en forskel – og vi elsker at høre fra nye talenter."
+  />
+  <section class="section theme-paper" aria-labelledby="open-t">
+    <div class="wrap grid">
+      <div class="open">
+        <h2 id="open-t" class="mono muted">Ledige stillinger</h2>
+        <p class="h3 none">Ingen ledige stillinger lige nu.</p>
+        <p class="muted">Passer ingen stilling til dig lige nu? Send os gerne en uopfordret ansøgning – vi tager den med i vores overvejelser.</p>
+        <a class="btn" href={`mailto:${company.email}?subject=${subject}`}>Send uopfordret ansøgning <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="why">
+        <h2 class="mono muted">Hvorfor Vision+</h2>
+        <ul role="list">
+          <li><span class="h4">Folk før tal</span><span class="muted">Fokus på mennesker og passionen for faget – ikke fastlåste rammer og alt for mange møder.</span></li>
+          <li><span class="h4">Hele projektet</span><span class="muted">Fra første streg på tegnebrættet til sidste hæksnit – for kunder som McDonald’s, Q8 og AAB.</span></li>
+          <li><span class="h4">Nye veje</span><span class="muted">Vi følger ikke gamle metoder, bare fordi de har været brugt før.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .open { grid-column: 1 / span 6; display: grid; gap: var(--s-5); justify-items: start; align-content: start; }
+  .why { grid-column: 8 / -1; display: grid; gap: var(--s-5); align-content: start; }
+  .why ul { display: grid; border-top: 1px solid var(--line); }
+  .why li { display: grid; gap: var(--s-2); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .open, .why { grid-column: 1 / -1; } .why { margin-top: var(--s-8); } }
+</style>
