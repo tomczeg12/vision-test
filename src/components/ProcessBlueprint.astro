@@ -277,7 +277,7 @@ const phases = [
   @media (max-width: 860px) {
     .bp-head .h2, .bp-head .lead { grid-column: 1 / -1; }
     .bp-body { grid-template-columns: minmax(0, 1fr); }
-    .bp-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--header-h); z-index: 2; margin-inline: calc(var(--margin) * -1); background: var(--ink); padding: var(--s-2) var(--margin) var(--s-3); }
+    .bp-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--header-h); z-index: 2; margin-inline: calc(var(--margin) * -1); background: var(--ink); padding: var(--s-2) var(--margin) var(--s-3); box-shadow: 0 calc(var(--header-h) * -1) 0 var(--ink); }
     .bp-frame { position: relative; top: 0; padding: var(--s-3); }
     .bp-steps { grid-column: 1; grid-row: 2; }
     .bp-step { min-height: 60svh; padding-top: var(--s-6); }
